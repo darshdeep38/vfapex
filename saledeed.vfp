@@ -1,0 +1,1227 @@
+<apex:page renderAs="pdf" applyHtmlTag="false" showHeader="false" sidebar="false" standardStylesheets="false" applyBodyTag="false" controller="ConveyanceDeedICCApex">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<style type="text/css">
+@page {
+    size: 8.5in 11in;               /* US Letter, as in the Word file */
+    margin: 67pt 18pt 103pt 18pt;   /* top 1340tw | right 360tw | bottom 2060tw | left 360tw */
+    @bottom-center { content: counter(page); font-family: "Times New Roman", Times, serif; font-size: 11pt; padding-bottom: 50pt; }
+}
+body  { font-family: "Times New Roman", Times, serif; font-size: 12pt; color: #000; margin: 0; padding: 0; }
+p     { margin: 0; padding: 0; line-height: 1.08; }
+.pg   { page-break-after: always; }
+.pg-last { page-break-after: auto; }
+.num  { display: inline-block; text-indent: 0; }
+table.dt { border-collapse: collapse; page-break-inside: avoid; }
+table.dt td { padding: 0 2pt; vertical-align: top; }
+table.dt td p { line-height: 1.1; }
+.tight p { line-height: 1.0; }
+</style>
+</head>
+<body>
+<!-- ===== Word page section 1 ===== -->
+<div class="pg" style="padding-top:24pt">
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:0.85pt">&nbsp;</p>
+<p style="text-align:center;margin-left:19.85pt;margin-right:19.6pt"><span style="font-weight:bold;text-decoration:underline">CONVEYANCE DEED</span></p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:17.5pt;text-indent:-36pt;margin-top:0.05pt;line-height:1.5">Sub.: All that immovable commercial unit being Unit No. <span style="text-decoration:underline">{!unitName}</span>, admeasuring <span style="text-decoration:underline">{!unitWashArea}</span>sq. mtrs. (equivalent to <span style="text-decoration:underline">{!areaInFeet}</span>sq. ft.) of Carpet Area having exclusive open terrace admeasuring <span style="font-weight:bold;text-decoration:underline">“</span><span style="font-weight:bold;text-decoration:underline">{!unitRecord.Terrace_Area_in_sq_mt__c}</span><span style="font-weight:bold">” </span>sq. mtrs. (equivalent to <span style="font-weight:bold;text-decoration:underline">“</span><span style="font-weight:bold;text-decoration:underline">{!unitRecord.Terrace_Area_in_sq_ft__c}</span><span style="font-weight:bold">” </span>sq. ft.) on <span style="font-weight:bold;text-decoration:underline">{!unitRecord.builderopedia__Street_Floor__r.builderopedia__Floor_Name__c}&nbsp;</span><span style="font-weight:bold">Floor</span>, in the Building <span style="font-weight:bold;text-decoration:underline">“{!Block}</span><span style="font-weight:bold">” </span>in the project <span style="font-weight:bold">“Inspire Corporate Capital” </span>in Shantigram Township, together with the proportionate undivided share of land admeasuring about<span style="text-decoration:underline">
+{!ROUND(unitRecord.Undivided_share_of_land_sq_mt__c, 2)}
+</span> sq. mtrs.
+(equivalent to
+<span style="text-decoration:underline">
+{!ROUND(unitRecord.Undivided_share_of_land_sq_ft__c, 2)}
+</span> sq. ft.) in the Project Land, situate on the land bearing Survey No: <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>(presently comprised in City Survey No. NA39 Paiki of Village-Khoraj, Taluka- District Gandhinagar, City Survey Office: Gandhinagar, Ward: Khoraj (Binkheti), Sheet No. NA99 and Sub- District Registration at Gandhinagar Zone – 2.</p><p style="text-align:left;margin-top:6.75pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:19.6pt;margin-right:19.6pt">
+    <span style="font-weight:bold">
+        Total Sale Consideration – Rs. 
+        {!ROUND(bookingRecord.Revised_Basic_Sales_Price__c, 0)}/-
+    </span>
+</p>
+</div>
+
+<!-- ===== Word page section 2 ===== -->
+<div class="pg">
+<p style="text-align:left;margin-left:18pt;margin-right:23.3pt;margin-top:3.9pt;line-height:1.067"><span style="font-weight:bold">THIS CONVEYANCE DEED (“Deed”) </span>is executed at Ahmedabad on this <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>day of <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>, 20<span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>:</p>
+<p style="text-align:center;margin-left:19.65pt;margin-right:19.6pt;margin-top:8.4pt"><span style="font-weight:bold">BY AND BETWEEN</span></p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:justify;margin-left:18pt"><span style="font-weight:bold">ADANI ESTATE MANAGEMENT PRIVATE LIMITED (AEMPL) (Earlier known as SHANTIGRAM</span></p>
+<p style="text-align:justify;margin-left:18pt;margin-right:17.4pt;margin-top:6.75pt;line-height:1.5"><span style="font-weight:bold">ESTATE MANAGEMENT PRIVATE LIMITED)</span>, PAN: AAFCA6866L, a company originally incorporated with the name ADANI REALTY (AHMEDABAD) PRIVATE LIMITED under the Companies Act, 1956, having CIN U45200GJ2005PTC047086 dated <span style="font-weight:bold">17.11.2005 </span>having its registered office at “Adani House”, Near Mithakhali Six Roads, Navrangpura, Ahmedabad - 380 009, Gujarat, India, for the sake of brevities, hereinafter referred to as the <span style="font-weight:bold">“Promoter” </span>(which expression shall unless it be repugnant to the context or meaning thereof be deemed to include its successors in interest and permitted assigns) of the <span style="font-weight:bold">ONE PART;</span></p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:center;margin-left:20.1pt;margin-right:19.6pt"><span style="font-weight:bold">AND</span></p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+
+<!-- CHANGE (Allottee scenario): Only ONE of the five Allottee paragraphs below is rendered.
+     The choice comes from the Booking's Bill To Applicant checkboxes
+     (Is_CO__c > Is_Partnership__c > Is_LLP__c > Is_HUF__c); Individual is the default.
+     All five now sit in this one page section so the chosen paragraph flows directly
+     after "AND" with no empty pages. The old "OR" separator lines were removed because
+     only one option is ever printed. Paragraph text and styles are otherwise unchanged. -->
+
+<!-- CHANGE (Allottee scenario): Company - Bill To Applicant only. -->
+<apex:outputPanel layout="none" rendered="{!showCompanySection}">
+    
+    <p style="text-align:left">&nbsp;</p>
+    <p style="text-align:left">&nbsp;</p>
+<p style="text-align:justify;margin-left:18pt;margin-right:17.65pt;line-height:1.5">
+
+    <span style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>,
+    (CIN:
+    <span class="blank" style="text-decoration:underline">{!builderOrgCIN}</span>),
+    a company incorporated under the provisions of the Companies Act,
+    [ <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> ],
+    having its registered office at
+    <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>,
+    (PAN:
+    <span class="blank" style="text-decoration:underline">{!billToAllottee.appRecord.builderopedia__PAN__c}</span>),
+    represented by its authorized signatory, MR.
+    <span class="blank" style="text-decoration:underline">{!billToAllottee.nameWithoutSalutation}</span>,
+    (PAN:
+    <span class="blank" style="text-decoration:underline">{!billToAllottee.appRecord.builderopedia__PAN__c}</span>)
+    duly authorized vide board resolution dated
+    <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>;
+    hereinafter referred to as the “<span style="font-weight:bold">Allottee</span>”
+    (which expression shall, unless it be repugnant to the context or meaning thereof,
+    be deemed to include its successors in interest and permitted assigns)
+    of the <span style="font-weight:bold">OTHER PART</span>.
+
+</p>
+    <p style="text-align:left;margin-top:6.75pt">&nbsp;</p>
+</apex:outputPanel>
+
+<!-- CHANGE (Allottee scenario): Partnership - Bill To Applicant only. The paragraph that was split across two pages is joined back into one. -->
+<apex:outputPanel layout="none" rendered="{!showPartnershipSection}">
+    <p style="text-align:left">&nbsp;</p>
+    <p style="text-align:left;margin-top:0.05pt">&nbsp;</p>
+
+<p style="text-align:justify;margin-left:18pt;margin-right:17.5pt;line-height:1.5">
+    <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>,
+    a partnership firm registered under the Indian Partnership Act, 1932,
+    having its principal place of business at
+    <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>,
+    (PAN:
+    <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>),
+    represented by its authorized partner,
+    <span class="blank" style="text-decoration:underline">{!billToAllottee.nameWithoutSalutation}</span>,
+    (PAN:
+    <span class="blank" style="text-decoration:underline">{!billToAllottee.appRecord.builderopedia__PAN__c}</span>,
+    Aadhaar No.
+    <span class="blank" style="text-decoration:underline">{!billToAllottee.appRecord.builderopedia__Aadhar_No__c}</span>)
+    authorized vide board resolution dated
+    <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>,
+    hereinafter referred to as the “<span style="font-weight:bold">Allottee</span>”
+    (which expression shall, unless it be repugnant to the context or meaning thereof,
+    be deemed to include its partners as at present and from time to time, and the heirs
+    and legal representatives of the last surviving partner), of the
+    <span style="font-weight:bold">OTHER PART</span>.
+</p>
+</apex:outputPanel>
+
+<!-- CHANGE (Allottee scenario): LLP - Bill To Applicant only. -->
+<apex:outputPanel layout="none" rendered="{!showLLPSection}">
+    <p style="text-align:left">&nbsp;</p>
+    <p style="text-align:left">&nbsp;</p>
+    <p style="text-align:justify;margin-left:18pt;margin-right:17.95pt;line-height:1.5"><span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>, a Limited Liability Partnership registered and incorporated under the provisions of Limited Liability Partnership Act, 2008, on <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (date), vide Limited Liability Partnership Identification No.</p>
+    <p style="text-align:justify;margin-left:18pt;margin-right:17.5pt;line-height:1.5"><span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>, having its Registered Office Address at <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>, (PAN: <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>), represented by its Authorized Signatory, <span class="blank" style="text-decoration:underline">{!billToAllottee.nameWithoutSalutation}</span>, (PAN: <span class="blank" style="text-decoration:underline">{!billToAllottee.appRecord.builderopedia__PAN__c}</span>, Aadhaar No.: <span class="blank" style="text-decoration:underline">{!billToAllottee.appRecord.builderopedia__Aadhar_No__c}</span>) authorized vide board resolution dated <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>, hereinafter referred to as the “<span style="font-weight:bold">Allottee</span>” (which expression shall, unless it be repugnant to the context or meaning thereof, be deemed to include its partners as at present and from time to time, and the heirs and legal representatives of the last surviving partner) of the <span style="font-weight:bold">OTHER PART</span>.</p>
+</apex:outputPanel>
+
+<!-- CHANGE (Allottee scenario): HUF - Bill To Applicant only. -->
+<apex:outputPanel layout="none" rendered="{!showHUFSection}">
+    <p style="text-align:left">&nbsp;</p>
+    <p style="text-align:left">&nbsp;</p>
+<p style="text-align:justify;margin-left:18pt">
+Mr. <span class="blank" style="text-decoration:underline">{!billToAllottee.nameWithoutSalutation}</span>,
+(PAN: <span class="blank" style="text-decoration:underline">{!billToAllottee.appRecord.builderopedia__PAN__c}</span>,
+Aadhaar No.: <span class="blank" style="text-decoration:underline">{!billToAllottee.appRecord.builderopedia__Aadhar_No__c}</span>),
+son of <span class="blank" style="text-decoration:underline">{!billToAllottee.appRecord.S_W_D_of__c}</span>,
+aged about <span class="blank" style="text-decoration:underline">{!billToAllottee.age}</span>
+</p>
+<p style="text-align:justify;margin-left:18pt;margin-right:17.6pt;margin-top:6.75pt;line-height:1.5">
+<span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+as the Karta of the Hindu Undivided Family known as
+<span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> HUF,
+having its place of business / residence at
+<span class="blank" style="text-decoration:underline">{!billToAllottee.permanentAddressText}</span>;
+hereinafter referred to as the “<span style="font-weight:bold">Allottee</span>”
+(which expression shall, unless it be repugnant to the context or meaning thereof,
+be deemed to include its coparceners / members as at present and from time to time,
+and their respective heirs, executors and successors) of the
+<span style="font-weight:bold">OTHER PART</span>.
+</p>
+</apex:outputPanel>
+
+<!-- CHANGE (Allottee scenario): Individual - DEFAULT. Lists every active applicant on the Booking, numbered.
+     Name lines now use margin-left:18pt so they line up with "Residing at" and the rest of the deed.
+     The address comes from the controller as one line with blank parts skipped.
+     The closing "hereinafter referred to as..." clause is printed once, after the last applicant. -->
+<apex:outputPanel layout="none" rendered="{!showIndividualSection}">
+    <p style="text-align:left;font-size:10pt">&nbsp;</p>
+    <apex:repeat value="{!allotteeApplicants}" var="allottee">
+        <p style="text-align:left;margin-left:18pt;margin-top:6pt">{!allottee.sequenceNumber}. {!allottee.fullName},</p>
+        <p style="text-align:left;margin-left:18pt;margin-top:6pt">(PAN: <span class="blank" style="text-decoration:underline">{!allottee.appRecord.builderopedia__PAN__c}</span>), Aged <span class="blank" style="text-decoration:underline">{!allottee.age}</span>, <span class="blank" style="text-decoration:underline">{!allottee.appRecord.Nationality__c}</span>, Religion <span class="blank" style="text-decoration:underline">{!allottee.appRecord.RELIGION__c}</span>,</p>
+        <p style="text-align:left;margin-top:0.45pt;font-size:4.5pt">&nbsp;</p>
+        <p style="text-align:left;margin-left:18pt;margin-top:6.65pt">Residing at <span style="text-decoration:underline">{!allottee.permanentAddressText}</span>,</p>
+        <p style="text-align:left;font-size:10pt">&nbsp;</p>
+    </apex:repeat>
+    <p style="text-align:left;margin-left:18pt;margin-top:6.65pt;line-height:1.5">hereinafter referred to as the “<span style="font-weight:bold">Allottee</span>” (which expression shall, unless it be repugnant to the context or meaning thereof, be deemed to include his/her heirs, legal representatives, executors and successors) of the <span style="font-weight:bold">OTHER PART</span>.</p>
+</apex:outputPanel>
+<!-- END CHANGE (Allottee scenario) -->
+</div>
+
+<!-- ===== Word page section 4 ===== -->
+<div class="pg">
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:18pt">The Promoter and the Allottee, are hereinafter collectively referred to as <span style="font-weight:bold">“the Parties” </span>and individually as a <span style="font-weight:bold">“Party”</span>.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-left:18pt"><span style="font-weight:bold">WHEREAS:</span></p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-left:54pt;text-indent:-36pt;line-height:1"><span class="num" style="width:36pt">A.</span>The Promoter is engaged in the business of real estate development;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:18pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">B.</span>The Promoter, along with its associates, are developing an integrated township on the lands of four villages viz. Khodiyar, Jaspur, Dantali and Khoraj, falling within the limits of Ahmedabad and Gandhinagar Districts (“<span style="font-weight:bold">Township Land</span>”) in a phased manner consisting of residential, commercial spaces and public infrastructure as per provisions of the Regulations for Residential Townships 2009 (“Township Policy”) as amended from time to time;</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:17.6pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">C.</span>The Promoter had applied to the concerned authority for development of a township named “Shantigram Township” on the Township Land (“<span style="font-weight:bold">Shantigram Township</span>”) under the township policy of the Government of Gujarat including the Regulations for Township Policy as amended from time to time. The Promoter is granted an in-principle approval dated 28.06.2010 by the Urban Development and Urban Housing Department, Sachivalaya, Gandhinagar for the development of the Shantigram Township under the Township Policy and the applicable laws and necessary plans for said Shantigram Township has been sanctioned by Ahmedabad Urban Development Authority (“AUDA”) vide its order dated 24.12.2010, and as revised from time to time;</p>
+</div>
+
+<!-- ===== Word page section 5 ===== -->
+<div class="pg">
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:17.55pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">D.</span>The Promoter has developed a commercial real estate project under the name and style of “INSPIRE CORPORATE CAPITAL” on the Project Land (defined hereinafter) and has also planned to develop various other real estate projects in future on the land parcels adjoining to the Project Land (the Project Land and the lands on adjoining land parcels where future projects are planned, are hereinafter collectively referred to as the “<span style="font-weight:bold">Larger Land</span>”) with an intention to provide better experience to the allottees / users of this Project (defined hereinafter) and also to the allottees / users of future projects by allowing all of them to enjoy and use between all of them, <span style="font-style:italic">inter se </span>ingress and egress rights to use the internal roads, open landscapes, entry and exit routes in the basement parking and any such areas and facilities as may be declared by the Promoter to be commonly used and enjoyed between the said Project and all the future projects (“<span style="font-size:12.5pt;font-weight:bold">Inter se </span><span style="font-weight:bold">Access Areas</span>”).</p>
+<p style="text-align:left;margin-top:9.2pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:17.45pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">E.</span>By virtue of several sale deeds, as detailed in the below table, the Promoter became the absolute and unequivocal owner and possessor of and is sufficiently entitled to all those pieces and parcels of the non-agricultural lands forming part of the land bearing Block No. 42/3 (presently comprised in City Survey No. NA 42/3) admeasuring 5059 sq. mtrs and Block No. 43/1/2 (presently comprised in City Survey No. NA39 Paiki) admeasuring 26,810 sq. mtrs. situated within the limits of the Village: Khoraj, Taluka and District: Gandhinagar, City Survey Office: Gandhinagar, Ward: Khoraj (Binkheti), Sheet No. NA99, and Sub-District Registration at Gandhinagar, which is within the Shantigram Township:</p>
+<p style="text-align:left;margin-top:7.4pt;font-size:10pt">&nbsp;</p>
+<table class="dt" style="width:468.75pt;table-layout:fixed;margin-left:53.75pt"><colgroup><col style="width:42.5pt"/><col style="width:46.25pt"/><col style="width:58.5pt"/><col style="width:109pt"/><col style="width:72.5pt"/><col style="width:140pt"/></colgroup><tr style="height:44.75pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.65pt;margin-right:0.3pt;margin-top:8.9pt"><span style="font-weight:bold">Sr.</span></p><p style="text-align:center;margin-left:0.65pt;margin-right:0.05pt"><span style="font-weight:bold">No.</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-top:2.15pt;font-size:12pt">&nbsp;</p><p style="text-align:center;margin-left:0.85pt"><span style="font-weight:bold">Village</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-left:19.55pt;margin-right:13.65pt;text-indent:-5.25pt;margin-top:8.9pt"><span style="font-weight:bold">Block No.</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-left:35.05pt;text-indent:-19.5pt;margin-top:8.9pt"><span style="font-weight:bold">Area (in square meters)</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-left:26.6pt;margin-right:10pt;text-indent:-15.75pt;margin-top:8.9pt"><span style="font-weight:bold">Sale Deed No.</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-left:56.65pt;text-indent:-49.8pt;margin-top:8.9pt"><span style="font-weight:bold">Date of execution of Sale Deed</span></p></td></tr><tr style="height:13.5pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.65pt;line-height:12.5pt">1</p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.85pt;margin-right:0.1pt;line-height:12.5pt">Khoraj</p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.7pt;line-height:12.5pt">42/3</p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.2pt;line-height:12.5pt">5059</p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:1.05pt;line-height:12.5pt">22721</p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:1.05pt;line-height:12.5pt">06.11.2020</p></td></tr><tr style="height:13.5pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.65pt;line-height:12.5pt">2</p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.85pt;margin-right:0.1pt;line-height:12.5pt">Khoraj</p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.7pt;margin-right:0.05pt;line-height:12.5pt">43/1/2</p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.2pt;line-height:12.5pt">1176.42</p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:1.05pt;margin-right:0.25pt;line-height:12.5pt">9573</p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:1.05pt;line-height:12.5pt">27.07.2007</p></td></tr><tr style="height:13.5pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.65pt;line-height:12.5pt">3</p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.85pt;margin-right:0.1pt;line-height:12.5pt">Khoraj</p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.7pt;margin-right:0.05pt;line-height:12.5pt">43/1/2</p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.2pt;line-height:12.5pt">25633.6</p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:1.05pt;line-height:12.5pt">11340</p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:1.05pt;line-height:12.5pt">10.09.2007</p></td></tr></table>
+<p style="text-align:left;margin-top:6.7pt">&nbsp;</p>
+<p style="text-align:left;margin-left:54pt;margin-right:17.45pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">F.</span>The District Collector/Taluka Development Officer, Gandhinagar passed various orders vide which non-agricultural permissions, subject to conditions stated therein, were granted with respect to the above lands being: (1) Block No. 42/3 vide an Order bearing no. CB/Land/N. A./S.R. 62/17/Vashi. 3462 to 3476 /2019 dated 13/02/2019 (2) Block 43/1/2 vide an Order bearing no. 494/06/03/056/2024 dated 09/03/2024.</p>
+</div>
+
+<!-- ===== Word page section 6 ===== -->
+<div class="pg">
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:18.05pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">G.</span>In view of the receipt of the permissions from concerned authorities as mentioned hereinbelow, the Promoter has developed the Project (defined hereinafter) on the Project Land (defined hereinafter).</p>
+<p style="text-align:left;margin-top:10pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:17.4pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">H.</span>Ahmedabad Urban Development Authority (“<span style="font-weight:bold">AUDA</span>”) has granted permission for carrying out development of the Project (defined hereinafter), and in furtherance of the same, has granted relevant sanctions including the lay out and building plans, elevations etc. vide an Order bearing no. PRM/62/6/2022/146 dated 16/09/2022. A copy of the same is annexed herewith and marked as <span style="font-weight:bold">Annexure A</span>.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:17.4pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">I.</span>Out of the above lands, the Promoter has presently utilized (1) part land admeasuring 816.93 sq. mtrs. out of total land admeasuring 5,059 sq. mtrs. in Block No. 42/3 (presently comprised in City Survey No. NA 42/3), and (2) part land admeasuring 7,786.79 sq. mtrs. out of total land admeasuring 26,810 sq. mtrs. in Block No. 43/1/2 (presently comprised in City Survey No. NA 39 Paiki), in aggregate admeasuring about 8,603.72 sq. mtrs. (equivalent to 92,610 sq. ft.) situated within the limits of the Village: Khoraj, Taluka and District: Gandhinagar, City Survey Office: Gandhinagar, Ward: Khoraj (Binkheti), Sheet No. NA99, Sub-District Registration at Gandhinagar, (“<span style="font-weight:bold">Project Land</span>”) for development of commercial and office spaces under the name “INSPIRE CORPORATE CAPITAL” (hereinafter referred to as “<span style="font-weight:bold">INSPIRE CORPORATE CAPITAL</span>” or “<span style="font-weight:bold">Project</span>”) and more particularly described in First Schedule of this Deed, which is within the Shantigram Township. The Project consists of commercial units as described in table below:</p>
+<p style="text-align:left;margin-top:9.15pt;font-size:10pt">&nbsp;</p>
+<table class="dt" style="width:313.85pt;table-layout:fixed;margin-left:131.55pt"><colgroup><col style="width:129.3pt"/><col style="width:75.75pt"/><col style="width:108.8pt"/></colgroup><tr style="height:38.2pt"><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:left;margin-left:21pt;text-indent:-6.5pt;margin-top:5.4pt"><span style="font-weight:bold">Building No. as per Sanctioned Plans</span></p></td><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:left;margin-left:21.75pt;text-indent:-0.25pt;margin-top:5.4pt"><span style="font-weight:bold">No. of Floors</span></p></td><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:left;margin-left:25.75pt;margin-right:15.9pt;text-indent:-1.5pt;margin-top:5.4pt"><span style="font-weight:bold">No of Units in Building</span></p></td></tr><tr style="height:13.5pt"><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:center;margin-left:1.25pt;margin-right:0.4pt;line-height:12.5pt">A</p></td><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:center;margin-left:1.05pt;line-height:12.5pt">Ground + 11</p></td><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:center;margin-left:1.35pt;margin-right:0.1pt;line-height:12.5pt">43</p></td></tr><tr style="height:13.5pt"><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:center;margin-left:1.25pt;margin-right:0.15pt;line-height:12.5pt">B</p></td><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:center;margin-left:1.05pt;line-height:12.5pt">Ground +11</p></td><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:center;margin-left:1.35pt;margin-right:0.1pt;line-height:12.5pt">62</p></td></tr><tr style="height:13.5pt"><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:center;margin-left:1.25pt;line-height:12.55pt"><span style="font-weight:bold">TOTAL</span></p></td><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:left;font-size:10pt">&nbsp;</p></td><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:center;margin-left:1.35pt;line-height:12.55pt"><span style="font-weight:bold">105</span></p></td></tr></table>
+</div>
+
+<!-- ===== Word page section 7 ===== -->
+<div class="pg">
+<p style="text-align:justify;margin-left:54pt;margin-right:17.55pt;text-indent:-36pt;margin-top:3.9pt;line-height:1.5"><span class="num" style="width:36pt">J.</span>The Promoter has developed 105 (One Hundred and Five) commercial units on the Project Land which is comprised in total 2 (Two) commercial buildings as mentioned hereinabove along with basement and/or hollow plinth parking and Common Areas and Facilities (defined hereinafter) on the Project Land.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:18.1pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">K.</span>That under Rule 29 of Companies (Incorporation) Rules, 2014, the name of said SHANTIGRAM ESTATE MANAGEMENT PRIVATE LIMITED was changed to ADANI ESTATE MANAGEMENT PRIVATE</p>
+<p style="text-align:left;margin-left:54pt;line-height:1.5">LIMITED on 07-11-2019 and Certificate to that effect was issued by Deputy ROC, Registrar of Companies, ROC Ahmedabad on the same date.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:17.55pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">L.</span>The Project has been duly registered by the Promoter under the provisions of the Real Estate (Regulation and Development) Act, 2016 and the concerned Rules and Regulations, amended from time to time (“<span style="font-weight:bold">RERA</span>”), with the Gujarat Real Estate Regulatory Authority (“<span style="font-weight:bold">RERA Authority</span>”) and the said RERA Authority has issued a Registration Certificate of the Project dated <span style="font-weight:bold">25/10/2023 </span>bearing reference no. <span style="font-weight:bold">PR/GJ/GANDHINAGAR/GANDHINAGAR/AUDA/CAA12523/251023</span>. A copy of the said</p>
+<p style="text-align:left;margin-left:54pt;margin-top:0.05pt">Registration Certificate is annexed hereto and marked as <span style="font-weight:bold">Annexure B</span>.</p>
+<p style="text-align:left;margin-top:6.75pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:15pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">M.</span>The Allottee had approached the Promoter to purchase commercial unit being Unit No. <span style="text-decoration:underline">{!unitName}</span> admeasuring about <span style="text-decoration:underline">{!unitWashArea}</span>sq. mtrs. (equivalent to <span style="text-decoration:underline">{!areaInFeet}</span>sq. ft.) (Carpet Area) situated on</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:17.45pt;margin-top:0.05pt;line-height:1.5"><span style="text-decoration:underline">{!unitRecord.builderopedia__Street_Floor__r.builderopedia__Floor_Name__c}&nbsp;</span>Floor of the building <span style="font-weight:bold">“</span><span style="font-family:'Times New Roman',Times,serif;text-decoration:underline">{!Block}</span><span style="font-weight:bold">” </span>in the project <span style="font-weight:bold">“Inspire Corporate Capital” </span>in the Shantigram Township, situate lying and being at Village: Khoraj, Taluka and District: Gandhinagar, Sub-District Registration at Gandhinagar Zone – 2 hereinafter referred to as the “said Property” in this Conveyance Deed and more particularly described in the <span style="font-weight:bold">Second Schedule </span>hereunder written. The detail of the carpet area (as per RERA) of the said Property and other appurtenant areas (meant for exclusive use of the Allottee/s) to the said Property is as follows:</p>
+<p style="text-align:left;margin-top:9.1pt;font-size:10pt">&nbsp;</p>
+<!-- CHANGE: Dynamic values added to the Unit details table -->
+
+<!-- CHANGE: Corrected Unit Details table alignment -->
+
+<!-- CHANGE: Rebuilt as a four-column table to correct PDF alignment -->
+<table style="width:425pt;table-layout:fixed;border-collapse:collapse;margin-left:75pt">
+
+    <colgroup>
+        <col style="width:90pt"/>
+        <col style="width:95pt"/>
+        <col style="width:110pt"/>
+        <col style="width:130pt"/>
+    </colgroup>
+
+    <!-- Header row -->
+    <tr style="height:48pt">
+
+        <td style="border:0.5pt solid #000;padding:4pt;vertical-align:middle">
+            <p style="text-align:center;font-weight:bold;font-size:9pt">
+                Unit No. &amp; Floor
+            </p>
+        </td>
+
+        <td style="border:0.5pt solid #000;padding:4pt;vertical-align:middle">
+            <p style="text-align:center;font-weight:bold;font-size:9pt">
+                Carpet Area Sq. Mtrs.
+            </p>
+        </td>
+
+        <td style="border:0.5pt solid #000;padding:4pt;vertical-align:middle">
+            <p style="text-align:center;font-weight:bold;font-size:9pt">
+                Exclusive Terrace Area Sq. Mtrs.
+            </p>
+        </td>
+
+        <td style="border:0.5pt solid #000;padding:4pt;vertical-align:middle">
+            <p style="text-align:center;font-weight:bold;font-size:9pt">
+                Undivided proportionate land (in sq. mtrs.)
+            </p>
+        </td>
+
+    </tr>
+
+    <!-- Data row -->
+    <tr style="height:32pt">
+
+        <td style="border:0.5pt solid #000;padding:4pt;vertical-align:middle">
+            <p style="text-align:center;font-size:9pt">
+                {!unitName}
+            </p>
+            <p style="text-align:center;font-size:9pt">
+                {!unitRecord.builderopedia__Street_Floor__r.builderopedia__Floor_Name__c} Floor
+            </p>
+        </td>
+
+        <td style="border:0.5pt solid #000;padding:4pt;vertical-align:middle">
+            <p style="text-align:center;font-size:9pt">
+                <apex:outputText value="{0,number,0.000}">
+                    <apex:param value="{!unitWashArea}"/>
+                </apex:outputText>
+            </p>
+        </td>
+
+<td style="border:0.5pt solid #000;padding:4pt;vertical-align:middle">
+    <p style="text-align:center;font-size:9pt">
+        <apex:outputText value="{0,number,0.000}">
+            <apex:param value="{!unitRecord.Terrace_Area_in_sq_mt__c}"/>
+        </apex:outputText>
+    </p>
+</td>
+        <td style="border:0.5pt solid #000;padding:4pt;vertical-align:middle">
+            <p style="text-align:center;font-size:9pt">
+                <apex:outputText value="{0,number,0.000}">
+                    <apex:param value="{!unitRecord.Undivided_share_of_land_sq_mt__c}"/>
+                </apex:outputText>
+            </p>
+        </td>
+
+    </tr>
+
+</table>
+
+
+</div>
+
+<!-- ===== Word page section 8 ===== -->
+<div class="pg">
+<p style="text-align:justify;margin-left:54pt;margin-right:17.6pt;margin-top:3.9pt;line-height:1.5">along with the proportionate right to use common areas and facilities appurtenant to the said unit, the nature, extent and its description are more particularly described in the <span style="font-weight:bold">Third Schedule </span>hereunder written (“<span style="font-weight:bold">Common Areas and Facilities</span>”) (collectively to be referred as the “<span style="font-weight:bold">Unit</span>”).</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.9pt;text-indent:-35.9pt;line-height:1"><span class="num" style="width:35.9pt">N.</span>In furtherance to the same, the Allottee and the Promoter have executed an Agreement for Sale dated</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:17.55pt;margin-top:6.75pt;line-height:1.5"><span style="text-decoration:underline">{!bookingRecord.builderopedia__Agreement_Date__c}</span>, duly registered before the sub-registrar of assurances at Gandhinagar Zone – 2, bearing registration number <span style="text-decoration:underline">{!bookingRecord.Agreement_Number__c}</span>dated <span style="text-decoration:underline">{!bookingRecord.builderopedia__Agreement_Date__c}</span>(“<span style="font-weight:bold">AFS</span>”), wherein <span style="font-style:italic">inter alia </span>the terms of sale and purchase of the Unit, terms for the purposes of use, possession and occupation of the Unit etc. were stipulated.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:17.55pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">O.</span>Building Use Permission for use of the building <span style="font-weight:bold">“Inspire Corporate Capital” </span>where the said Unit is situated is granted by AUDA vide its order bearing No. <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>dated <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>.</p>
+<p style="text-align:left;margin-top:0.05pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:18.2pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">P.</span>The Promoter has already furnished a copy of all the requisite documents including the following to the Allottee, which documents the Allottee had read and verified and shall not raise any dispute / objection / question in respect of the same:</p>
+<p style="text-align:justify;margin-left:90.05pt;margin-right:18pt;text-indent:-18pt;line-height:1.5"><span class="num" style="width:18pt">1.</span>Title documents including the title certificate issued by the legal advisors of the Project, relating to the Project Land;</p>
+<p style="text-align:justify;margin-left:90pt;text-indent:-17.95pt;line-height:1"><span class="num" style="width:17.95pt">2.</span>Sanctioned plans and development permission issued by the concerned authority;</p>
+<p style="text-align:justify;margin-left:90pt;text-indent:-17.95pt;margin-top:6.8pt;line-height:1"><span class="num" style="width:17.95pt">3.</span>N. A. permission in relation to the Project Land;</p>
+<p style="text-align:left;margin-left:90pt;text-indent:-17.95pt;margin-top:6.75pt;line-height:1"><span class="num" style="width:17.95pt">4.</span>Project specifications and related details;</p>
+<p style="text-align:left;margin-left:90.05pt;margin-right:18.1pt;text-indent:-18pt;margin-top:6.75pt;line-height:1.5"><span class="num" style="width:18pt">5.</span>Building Use Permission with respect to the building containing the Unit as issued by the concerned authority being AUDA;</p>
+<p style="text-align:left;margin-left:90pt;text-indent:-17.95pt;line-height:1"><span class="num" style="width:17.95pt">6.</span>and such other requisite documents.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:17.65pt;line-height:1.5">The Allottee has himself/herself/itself/themselves and / or through his/her/its/their advocates/consultants verified all details and documents and the Allottee is fully satisfied about the right, title and interest of the Promoter with respect to the Project Land on which the said Project is being developed and regarding all the permissions obtained by the Promoter and in future the Allottee shall not raise any dispute, objection in respect of the same. The Allottee has also verified the documents filed/uploaded by the Promoter with the RERA Authority and is agreeable and satisfied with the same.</p>
+</div>
+
+<!-- ===== Word page section 9 ===== -->
+<div class="pg" style="padding-top:20pt">
+<p style="text-align:justify;margin-left:54pt;margin-right:17.5pt;text-indent:-36pt;margin-top:4.15pt;line-height:1.5"><span class="num" style="width:36pt">Q.</span>The Promoter shall form the service society, as agreed and mentioned in the AFS (“<span style="font-weight:bold">Society</span>”) and the Allottee agrees to adhere to all the terms related to the Society as mentioned in the AFS and in this Deed.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:17.95pt;text-indent:-36pt;line-height:1.5">
+    <span class="num" style="width:36pt">R.</span>
+    In furtherance to the terms of the AFS, the Allottee has made payment
+    of the consideration towards purchase of the Unit (being Basic
+    Consideration as defined in AFS) being
+    <span class="tbx">Rs.
+        <span class="blank" style="text-decoration:underline">
+            {!ROUND(bookingRecord.Revised_Basic_Sales_Price__c, 0)}
+        </span>/- (Rupees
+    </span>
+    </p>   
+<p style="text-align:justify;margin-left:54pt;margin-right:17.4pt;line-height:1.5">
+    <span class="blank" style="font-weight:bold;text-decoration:underline">
+        {!TotalBasicSalesPriceINWords}
+    </span>
+    <span style="font-weight:bold">Only)</span>
+    (“<span style="font-weight:bold">Sale Consideration</span>”)
+    as detailed in schedule hereunder written and marked as Fourth Schedule.
+    The Sale Consideration mentioned hereinabove is inclusive of the price
+    for the appurtenant areas of the Unit meant for exclusive use of the Allottee
+    and the price for the proportionate undivided share in the Project Land.
+    The Sale Consideration is also inclusive of price for proportionate right
+    to use the Common Areas and Facilities of the said Project subject to
+    the terms of the AFS.
+</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:17.95pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">S.</span>In view of the aforesaid, the Parties are now desirous to execute this Deed recording conveyance of the Unit from the Promoter to the Allottee.</p>
+<p style="text-align:left;margin-top:6.75pt">&nbsp;</p>
+<p style="text-align:left;margin-left:18pt"><span style="font-weight:bold">NOW THIS DEED WITNESSETH THAT:</span></p>
+<p style="text-align:left;margin-top:3.25pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:17.45pt;text-indent:-44.05pt;line-height:1.5"><span class="num" style="width:44.05pt">I.</span>In consideration of the payment of the Sale Consideration by the Allottee to the Promoter, receipt of which is acknowledged by the Promoter, the Promoter doth hereby <span style="font-weight:bold">convey, grant, transfer and assure </span>unto the Allottee the Unit, being Unit No. <span style="text-decoration:underline">{!unitName}</span>, admeasuring <span style="text-decoration:underline">{!unitWashArea}</span>sq. mtrs. (equivalent to</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:17.45pt;margin-top:0.05pt;line-height:1.5"><span style="text-decoration:underline">{!areaInFeet}</span>sq. ft.) of Carpet Area having exclusive open terrace admeasuring <span style="font-weight:bold;text-decoration:underline">“</span> <span style="font-weight:bold;text-decoration:underline">
+    {!unitRecord.Terrace_Area_in_sq_mt__c}
+</span> <span style="font-weight:bold">” </span>sq. mtrs. (equivalent to <span style="font-weight:bold;text-decoration:underline">“</span> <span style="font-weight:bold;text-decoration:underline">
+    {!unitRecord.Terrace_Area_in_sq_ft__c}
+</span> <span style="font-weight:bold">” </span>sq. ft.) on <span style="font-weight:bold;text-decoration:underline">{!unitRecord.builderopedia__Street_Floor__r.builderopedia__Floor_Name__c}&nbsp;</span><span style="font-weight:bold">Floor</span>, in the Building <span style="font-weight:bold;text-decoration:underline">“{!Block}</span><span style="font-weight:bold">” </span>in the project <span style="font-weight:bold">“Inspire Corporate Capital” </span>in Shantigram Township, together with the proportionate undivided share of land admeasuring about  <span style="text-decoration:underline">
+    {!ROUND(unitRecord.Undivided_share_of_land_sq_mt__c, 2)}
+</span> sq. mtrs. (equivalent to <span style="text-decoration:underline">
+    {!ROUND(unitRecord.Undivided_share_of_land_sq_ft__c, 2)}
+</span> sq. ft.) in the Project Land, situate on the land bearing Survey No: <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> (presently comprised in City Survey No. NA39 Paiki of Village-Khoraj, Taluka-District Gandhinagar, City Survey Office: Gandhinagar, Ward: Khoraj (Binkheti), Sheet No. NA99 and Sub-District Registration at Gandhinagar Zone – 2. hereinafter more particularly described in the <span style="font-weight:bold">Second Schedule </span>hereunder written, along with the proportionate right to use Common Areas and Facilities, more particularly described in the <span style="font-weight:bold">Third Schedule </span>hereunder written and along with right to use the Unit Parking (as defined in the AFS) and <span style="font-weight:bold">to have and to hold </span>the Unit hereby, granted, conveyed and assured or intended or expressed so to be with their and every of their rights, title, </p>
+</div>
+
+<!-- ===== Word page section 10 ===== -->
+<div class="pg">
+<p style="text-align:justify;margin-left:54pt;margin-right:17.55pt;margin-top:3.9pt;line-height:1.5">interest, easement and appurtenances unto and <span style="font-weight:bold">to the use and benefit </span>of the Allottee/s forever as full owner and as member of the Society and subject to the rules, regulations and resolutions of the Society and also subject to the terms, conditions, limitations and restrictions stated hereunder in this Deed and other agreements with respect to the Unit including the AFS.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:left;margin-left:54pt;text-indent:-30.75pt;line-height:1"><span class="num" style="width:30.75pt">II.</span><span style="font-weight:bold">Representations, Warranties and Covenants of the Allottee</span></p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt">The Allottee doth hereby represents, warrants, covenants and undertakes as under:</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.5pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">1.</span>Quiet, vacant, peaceful, and actual possession with the keys of the Unit is delivered by the Promoter herein to the Allottee and the Allottee acknowledges such delivery and possession of the Unit by the Promoter in good and proper condition. The Allottee has verified and is satisfied with the quality of construction, specifications, fixtures, fittings, common areas and amenities, and project facilities, etc. and he/she/it/they shall not raise any objections/claims in this respect in future. The Allottee has also verified the physical condition of the Unit and is satisfied with the same. The Allottee has completely satisfied himself/herself/itself/themselves with regards to the measurement of carpet area of the Unit and its construction and development and has no objections in this regard and shall not raise any dispute in future.</p>
+<p style="text-align:left;margin-top:6.85pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.55pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">2.</span>The Allottee/s agree that though the Allottee has become free, independent and absolute owner of the Unit, however, the Unit shall be used, occupied and transferred by the Allottee/s as per rules and regulations that shall be framed by the Society.</p>
+<p style="text-align:left;margin-top:6.75pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.45pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">3.</span>The Allottee/s shall observe and perform all the rules and regulations which the Society may adopt at its inception and the additions, alterations or amendments thereof that may be made from time to time for protection and maintenance of the Project and the Unit therein and for the observance and performance of the Project rules, regulations and bye-laws for the time being of the concerned local authority and of Government and other public bodies. The Allottee shall also observe and perform all the stipulations and conditions laid down by the Society regarding the occupancy and use of the Unit and shall pay and contribute regularly and punctually towards the taxes, expenses or other outgoings towards / related to the same. The Allottee shall also observe and perform all the stipulations and conditions laid down by the Promoter/Township O &amp; M Agency/ Society regarding the occupancy and use of the Unit in the </p>
+</div>
+
+<!-- ===== Word page section 11 ===== -->
+<div class="pg">
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.65pt;margin-top:3.9pt;line-height:1.5">building and shall pay and contribute regularly and punctually towards the taxes, expenses or other out-goings in accordance with the terms of this Deed and AFS.</p><p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:18.15pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">4.</span>All the common amenities and facilities in the Shantigram Township shall be shared and used by all owners/occupiers of all units in various projects of Shantigram Township.</p>
+<p style="text-align:left;margin-top:6pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.7pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">5.</span>The Allottee, after obtaining possession of the Unit from the Promoter in writing shall and may at all time hereafter peaceably and quietly enter upon, have, occupy, possess and enjoy the unit and receive the rents and profits thereof and of every part there to and for his/her/its/their use and benefit without any suit, eviction, interruption, claim or demand whatsoever from or by them the Promoter or any members or any of them or claiming by, from, under or in trust for him or any of them upon fulfillment of and subject to what is stated herein.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.45pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">6.</span>The Allottee accepts, confirms and records that the Allottee has been given all the necessary and relevant documents, details, particulars and the like, as are specified under RERA, and the Allottee is satisfied with the same. The Allottee further agrees and confirms that the Promoter, to the satisfaction of Allottee, has undertaken all the functions, duties and obligations in accordance with applicable law and also in accordance with the provisions of the AFS including the provisions with respect to the facilities and amenities as provided by the Promoter in accordance with the list and details annexed herewith and marked as <span style="font-weight:bold">Annexure D</span>, and the Allottee has no complaint or grievance or objection of any nature whatsoever in respect of the same. The Allottee hereby waives, releases and discharges the Promoter from all the obligations, duties and functions any and all on its part to be observed and performed generally, including but not limited to the AFS.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.7pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">7.</span>The Allottee hereby declares that the Allottee is legally entitled to purchase the Unit in accordance with the prevailing laws and have taken all necessary permissions required for the purchase of the Unit and have paid the consideration for the Unit in accordance with applicable law and terms of the AFS. If, the Allottee breaches any law or rules or if any fine or penalty or punishment is imposed by any authority for the same on it, then the same shall be the sole liability of the Allottee alone and the Allottee hereby completely agrees to indemnify and keep indemnified the Promoter in this regard for all times to come.</p>
+</div>
+
+<!-- ===== Word page section 12 ===== -->
+<div class="pg" style="padding-top:20pt">
+<p style="text-align:justify;margin-left:53.5pt;margin-right:18.15pt;text-indent:-28.5pt;margin-top:4.15pt;line-height:1.5"><span class="num" style="width:28.5pt">8.</span>The Allottee agrees not to obstruct the common areas or passages of the Project or Shantigram Township in any manner, including by erecting any kind of temporary or permanent structure or placing any kind of furniture or fixtures like cabinets, table, chairs or other loose materials.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:2.55pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.5pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">9.</span>The Allottee shall use the Unit strictly for purposes as sanctioned under the approved plans and in compliance with Applicable Laws and the rules, regulations, and bye-laws framed by the Promoter, Township O&amp;M Agency, or the Society, as the case may be, from time to time. Without prejudice to the generality of the foregoing, the Allottee covenants and agrees as follows:</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:126.05pt;margin-right:17.6pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">9.1.</span>The Unit shall not be used or permitted to be used for any purpose other than its designated use. Any activity that may cause nuisance, annoyance, or inconvenience to other occupants of the Project or to owners or occupiers of neighbouring units or land, or that is illegal, immoral, hazardous, or noxious, is strictly prohibited.</p>
+<p style="text-align:left;margin-top:6.75pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:126.05pt;margin-right:17.9pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">9.2.</span>Without limiting the foregoing, the Allottee shall not use or permit the use of the Unit, or any part thereof, as or for:</p>
+<p style="text-align:justify;margin-left:159.8pt;margin-right:18.15pt;text-indent:-35.55pt;margin-top:0.05pt;line-height:1.5"><span class="num" style="width:35.55pt">a)</span>a guest house (defined below), serviced apartment, homestay, lodging facility, hotel, hostel, boarding house, transient accommodation, or any similar arrangement;</p>
+<p style="text-align:justify;margin-left:159.75pt;text-indent:-35.45pt;line-height:1"><span class="num" style="width:35.45pt">b)</span>any listing on short-term rental or hospitality platforms, or similar services;</p>
+<p style="text-align:justify;margin-left:159.8pt;margin-right:17.7pt;text-indent:-35.55pt;margin-top:6.75pt;line-height:1.5"><span class="num" style="width:35.55pt">c)</span>spa, club, cybercafe, food court, restaurant (including any kitchen or chimney installation), eating or catering place, pan parlour, amusement or entertainment centre, video game parlour, pool table, bowling alley, or any similar activity; however, subject to Applicable Laws and the Society’s bye-laws, the Allottee may operate a bakery or cafe serving only ready-to-eat food items, provided that no live cooking, frying, or chimney installation is undertaken within the Unit;</p>
+<p style="text-align:justify;margin-left:159.8pt;margin-right:18.05pt;text-indent:-35.55pt;margin-top:0.05pt;line-height:1.5"><span class="num" style="width:35.55pt">d)</span>a hospital, nursing home, maternity home, operation theatre, any kind of medical activity or therapy involving radiations, or any facility for inpatient care, beds, stretchers, or wheelchairs (except that the Unit may be used for consulting purposes such as a dental clinic or doctor’s consulting office, provided that no inpatient or surgical facilities are provided and subject to statutory compliance and the standard operating procedure (SOP) prescribed by the Promoter / Society);</p>
+</div>
+
+<!-- ===== Word page section 13 ===== -->
+<div class="pg">
+<p style="text-align:left;margin-left:159.8pt;margin-right:18pt;text-indent:-35.55pt;margin-top:0.05pt;line-height:1.5"><span class="num" style="width:35.55pt">e)</span>an automobile garage, vehicle repairing or maintenance centre, vehicle washing centre, or any kind of workshop;</p>
+<p style="text-align:left;margin-left:159.8pt;margin-right:18.1pt;text-indent:-35.55pt;line-height:1.5"><span class="num" style="width:35.55pt">f)</span>a meeting place, political meeting venue, or for holding any lotteries, auctions, gambling activities, or similar purposes;</p>
+<p style="text-align:left;margin-left:159.8pt;text-indent:-35.5pt;line-height:1"><span class="num" style="width:35.5pt">g)</span>any dangerous, harmful, or offensive trade or business.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:justify;margin-left:126.05pt;margin-right:17.4pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">9.3.</span>For the avoidance of doubt, the term “guest house” shall refer to any facility within the Unit that is designed or operated for the purpose of providing transient or short-term accommodation to members of the general public or paying guests. Such use is expressly prohibited under these terms and shall not be permitted within the Unit.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:126.05pt;margin-right:17.5pt;line-height:1.5">This restriction does not extend to genuine long-term accommodation arrangements that are offered by a company/LLP/or such entity for its own employees, directors, or consultants. Such arrangements are permissible, provided that they fully adhere to all Applicable Laws and the bye-laws established by the Society.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:126.05pt;margin-right:17.65pt;text-indent:-36pt;line-height:1.5"><span class="num" style="width:36pt">9.4.</span>The Allottee shall ensure that any occupier, or licensee complies fully with the terms of this Deed and the rules and regulations of the Society. Any breach of these covenants shall entitle the Promoter and/or the Society to take all necessary steps to prevent such misuse, including but not limited to restricting access, levying penalties as prescribed under the Applicable Laws or bye-laws, and initiating legal proceedings as available under Applicable Laws.</p>
+<p style="text-align:left;margin-top:6.75pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.45pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">10.</span>The Allottee shall not throw dirt, rubbish, garbage, trash or permit the same to be thrown out from its Unit in the common areas, passages, balconies, compound or any portion of the said Project and/or the Shantigram Township. The Allottee shall maintain the general aesthetics and overall cleanliness of the Project and/or the Shantigram Township. If the Allottee or its employees, agents, visitors or the like are found throwing dirt, rubbish, garbage, pan-masala or the like in any part of the Project including the Larger Land and/or the Shantigram Township then the Allottee shall be liable to clear such dirt, rubbish, garbage or the like at its cost in addition to any fine that maybe imposed by the Promoter/Society on the Allottee.</p>
+</div>
+
+<!-- ===== Word page section 14 ===== -->
+<div class="pg">
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.4pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">11.</span>The Allottee/s irrevocably agrees that the Promoter has provided dedicated vehicle (car or two-wheeler) parking spaces in the basement or stack parking in the basement as per the provisions of the prevalent General Development Control Regulations (“<span style="font-weight:bold">GDCR</span>”). The parking of their respective vehicles in their respective parking spaces shall be at Allottee/s’ sole liability and responsibility and the Promoter/Society and maintenance staff shall not be held liable for any theft/damage of vehicles or goods kept therein and the Allottee/s shall take their own insurance policies in order to make any claim if such theft/loss/damage occurs when the vehicle is parked in their respective parking spaces.</p>
+<p style="text-align:left;margin-top:6.05pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.9pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">12.</span>The Promoter has provided vehicle parking spaces in the basement in the Project as per the provisions of the prevalent GDCR. The Promoter has informed the Allottee that there is automated stack parking and in such parking, large vehicles shall not be able to fit. It has been agreed between the Parties that the Promoter</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.5pt;line-height:1.5">/Society, as the case may be, shall regulate the use and allotment of such parking spaces. The Society shall make the most efficient use of the provided parking area so as to maximize the number of parking slots available for parking of cars and two-wheelers and if permissible the Management Entity may use other open areas or marginal areas for allotment of parking spaces to the occupiers of the Project subject to GDCR. The Allottee shall not raise any dispute in this regard. Along with the sale and purchase of said Unit, the Promoter shall allot dedicated parking space to the Allottee in the basement or stack parking space in basement and the Allottee shall park his/her/its/their vehicle in that allotted space only. The Allottee acknowledges that the Promoter has not charged any price for allotment of parking spaces in the Project. The Allottee hereby is aware and unequivocally agrees, consents and confirms that the Allottee shall park his/her vehicles only in his/her designated parking area and the Allottee shall not be entitled to park in visitor parking area or designated parking area of any other member of the Project. Strict action shall be taken against the Allottee/unit holder of the Project, including imposition of fine, if he/she doesn’t follow the parking rules. The Allottee is aware that for purpose of better safety and security of premises and convenience to owners/end users, the entry/movement of heavy vehicles shall not be permitted inside the Project.</p>
+</div>
+
+<!-- ===== Word page section 15 ===== -->
+<div class="pg">
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.45pt;text-indent:-28.5pt;margin-top:3.9pt;line-height:1.5"><span class="num" style="width:28.5pt">13.</span>The Allottee shall use the allotted parking space only for purpose of keeping or parking his/her/its/their vehicle. Not to keep in the parking space anything other than private motor car and shall not raise or put up any kutcha or pucca construction grilled wall or enclosure thereon or part thereof and shall keep it always open as before. Dwelling or staying of any person or blocking by putting any articles therein shall not be permitted. The Allottee shall not park car on the pathway or open spaces of the Project and/or Shantigram Township or at any other place except the space allotted to him and shall use the pathways as would be decided by the Promoter/Society.</p>
+<p style="text-align:left;margin-top:6.05pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.65pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">14.</span>The Allottee agree(s) and confirm(s) that all open car parking space(s) will be dealt with in accordance with the relevant laws. The Allottee hereby declares and confirms that except for the car park(s) allotted by the Promoter / Society, the Allottee/s do/does not require any parking space/s including open car parking space(s) and accordingly the Allottee/s waives his/her/its/their claim, right, title, interest whatsoever on the areas of parking space(s) in the Project. The Allottee/s further agree(s) and undertake(s) that it shall have no concerns towards the identification and allotment/allocation of parking space(s) done by the Promoter / Society, at any time and shall not challenge the same anytime in future. The Allottee/s agree(s) and acknowledge(s) that Promoter /Society shall deal with the parking space(s) in the manner the Promoter / Society deems fit, subject to the terms of byelaws and constitutional documents of the Promoter / Society and the relevant laws.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:2.6pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.65pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">15.</span>The Allottee shall carry out their work relating to installation of furniture and fit-outs, in strict compliance of the fit out manual read and signed by the Allottee along with the execution of the AFS, and the maintenance and operations in a professional manner with the least inconvenience to the other occupiers of the units in the Project and without causing any damage to any area, including the common areas of the Project and/or the Shantigram Township. In case of any default by the Allottee of the provisions of the said fit out manual, the Promoter shall be entitled to deduct amount from the security deposit which is deposited by the Allottee as fit out security deposit, in accordance with the provisions of the AFS.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:18.15pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">16.</span>The Allottee shall not store in the Unit any goods which are of hazardous, combustible or dangerous nature or are so heavy as to damage the construction or structure of the Unit, or any other structure of the Project or storing of which is objected to by the concerned local or other authority or storing of</p>
+</div>
+
+<!-- ===== Word page section 16 ===== -->
+<div class="pg">
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.45pt;margin-top:3.9pt;line-height:1.5">which is objected to by the concerned local or other authority and shall take care while carrying heavy packages which may damage or are likely to damage the common properties or staircases, common passages or any other structure of the building, including entrances of the building and/or Project and in case any damage is caused in this behalf, the Allottee shall be liable for the consequences of the breach. The Allottee shall not do or cause anything to be done in or around the said Unit which may cause or tend to cause or tantamount to cause or effect any damage to any flooring or ceiling of the Unit or adjacent to the Unit. The Allottee shall not make in the Unit any structural additions and/or alterations to the beams, columns, partition walls, shear walls, etc. or improvements of a permanent nature. The Allottee/s shall not demolish, puncture, and/or in any other way alter the existing walls and/or add or in any way put up a new concrete or masonry structure/partition in the Unit, which shall result in endangering the stability of the building, since the building structure is not designed to take such load. The Allottee shall indemnify and keep indemnified at all times the Promoter in the event of happening of any of the events as mentioned above and the Allottee would be solely responsible for the same. Allottee/s shall be liable to pay all the costs for the damages and repairs which needs to be undertaken to ensure the safety of the building/structure.</p>
+<p style="text-align:left;margin-top:6.85pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.45pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">17.</span>The Allottee shall not use the Unit for residential purposes. If so found, the Promoter/ Society shall be entitled to immediately stop such residential use. The Allottee shall strictly adhere to the rules and regulations of the Society with respect to the purpose and use of the Unit. The Allottee shall use the Unit only for commercial purpose.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.45pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">18.</span>The Allottee shall not demolish or carry out any additions / alterations / modifications of any nature in the Unit or any part thereof which are likely to cause any damage, hazard or structural deterioration to the Unit or the building or the neighboring premises and shall keep the portion, sewers, drains and pipes in the Unit and the appurtenances thereto in good tenantable condition and repair, and in particular, so as to support the structure and or shelter and protect the other parts of the building/the Project. The Allottee shall not modify or change the elevation and aesthetics / facade of the Project / the building or the color scheme for all times to come. The Allottee may carry out internal civil work (non-structural) with the prior written consent of the Promoter/Society and after obtaining a prior written opinion of a Structural Engineer of repute as also the prior permission of appropriate authority and /or any other authorities having jurisdiction, if required under law. The Allottee shall not chisel or in any other manner cause damage to the columns, beams, walls, slabs or RCC structure or other structural construction in the Unit.</p>
+</div>
+
+<!-- ===== Word page section 17 ===== -->
+<div class="pg">
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.95pt;margin-top:3.9pt;line-height:1.5"> The Allottee hereby acknowledges, that it shall be the responsibility of the Allottee to ensure that the Unit is kept in good repair, such that its structural stability is not compromised in any manner and the Allottee shall comply with all the statutory requirements in that regard.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.6pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">19.</span>The Allottee shall not alter, amend, modify etc., the elevation and aesthetics of the Unit, and/or the Project, nor the Allottee shall alter, amend, modify the internal structure i.e., entrance lobby, lifts, staircase, terrace, etc. of the Unit and shall keep the above in the same form as the Promoter constructs the same and shall not at any time alter the said elevation in any manner whatsoever without the prior written consent of the Promoter or alter the attachments to the elevation of the Unit, including fixing or changing or altering grills, windows, air conditioners, chajjas, etc. The Promoter’s decision in this regard would be final and binding on the Allottee.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.4pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">20.</span>The Allottee hereby acknowledges, covenants, and agrees that the Promoter shall have the sole and exclusive right to appoint a specialized utility or cooling service provider (hereinafter referred to as the “<span style="font-weight:bold">Cooling Service Provider</span>”) for the provision of centralized cooling and chilled water services to the Project. The Allottee hereby agrees to pay all charges, including without limitation, consumption charges, tariffs and maintenance fees associated with the cooling services on a direct billing basis, as and when due, without any delay, deduction, set-off, or counterclaim, to the Cooling Service Provider, in accordance with the terms and conditions as may be stipulated by the Cooling Service Provider.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.4pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">21.</span>The Allottee hereby covenants and agrees that the entire scope of work, including but not limited to the design, supply, installation, testing, commissioning, operation maintenance, and repair of the internal air conditioning, ventilation, and distribution system downstream from the output/discharge side of the BTU Meter within the Allottee’s Premises (including, without limitation, internal piping, insulation, valves, terminal units, AHUs, CSUs, fan coil units, ducting, condensate drainage setup and electrical controls) shall be at the sole cost, risk, and liability of the Allottee (hereinafter referred to as the “<span style="font-weight:bold">Allottee’s AC Works</span>”). The Allottee is aware and agrees that the Promoter will provide chilled water supply lines terminating at one (1) designated tap-off location within the Allottee’s Premises. (ii) a British Thermal Unit (“BTU Meter”) at the said termination point to measure the Allottee’s actual cooling consumption.</p>
+</div>
+
+<!-- ===== Word page section 18 ===== -->
+<div class="pg tight" style="padding-top:13pt">
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.65pt;text-indent:-28.5pt;margin-top:4.4pt;line-height:1.5"><span class="num" style="width:28.5pt">22.</span>The Allottee shall ensure that the Allottee’s AC Works and any cooling-related installation within the Unit remain fully compatible with, and do not in any manner affect, restrict, overburden, interfere with, or prejudice the operation, efficiency, performance, access, maintenance, or services of the Cooling Service Provider.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.65pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">23.</span>The Allottee shall not undertake or permit any installation, modification, fit-out or use within the Unit which may be incompatible with the centralized chilled water-based cooling arrangement of the Project or which may, in the opinion of the Promoter and/or the Cooling Service Provider, affect, restrict, interfere with, or hinder the operation, maintenance, efficiency or provision of cooling services by the Cooling Service Provider.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.45pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">24.</span>The Allottee hereby covenants that the design, equipment specifications, load calculations, and installation standards of the Allottee’s AC Works shall strictly align, comply, and remain fully compatible with the design parameters, technical specifications, and operating guidelines prescribed by the Cooling Service Provider and/or the Promoter. Prior to the commencement of any physical installation, the Allottee shall submit detailed engineering drawings and equipment specifications of the Allottee's AC Works to the Promoter and/or the Cooling Service Provider for written approval. The Allottee shall not undertake any Allottee’s AC Works without obtaining such prior written approval.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.65pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">25.</span>Irrespective of the date of AFS or execution of this Deed, the Allottee shall be liable to pay such AMC/AUDA taxes, property taxes, electricity charges, Adani Gas charges, cesses, charges, maintenance charges or the like with respect to the Unit for the period after the Building Use permission has been granted. The Allottee shall also be liable to pay any and all betterment charges, water charges, or any connection or other outgoing charges in respect of the Unit. The Allottee shall bear and pay increase in local taxes, water charges, insurance and such other levies, if any, which are imposed by the concerned local authority/AUDA and/or Government and/or other public authority. The Allottee shall also pay charges for maintenance and consumption of HVAC/ Centralised Cooling System/ District Cooling System.</p>
+<p style="text-align:left;margin-top:0.05pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.9pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">26.</span>The Allottee agrees and undertakes that the Promoter shall not be responsible in any manner whatsoever in case of any attachment or other proceedings that may be made or taken in respect of the Unit and/or car park(s) by concerned authorities due to non-payment or default by the Allottee of his taxes/outgoings, loan repayment and/or it interest payable to the concerned authorities, bank</p>
+</div>
+
+<!-- ===== Word page section 19 ===== -->
+<div class="pg">
+<p style="text-align:left;margin-left:53.5pt;margin-right:15.45pt;margin-top:3.9pt;line-height:1.5">or his lenders on account of default in making such payments.</p>
+<p style="text-align:left;margin-top:6.05pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.4pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">27.</span>The Allottee shall not alter/change the size and shape of the door, windows, shutters or the like and shall not make any holes or new windows to install air conditioner or coolers and shall not damage the partition walls, common walls, flooring, ceiling or the like of the Building, except with the permission of the Promoter. And Allottee shall see and assures that no shades, awnings, window guards, ventilators, grills, sliding windows, air conditioning drainpipes or air conditioning devices shall be used in or outer side of the Unit except as has been approved by the Promoter.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.5pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">28.</span>The Allottee shall not put any name plates without the prior written permission of the Promoter/Society. The Promoter / Society will provide necessary dimensions, sizes and location for the name plates to be displayed. The Allottee shall put or install any hoarding, or vinyl or signage or any drape strictly in accordance with the directions of the Promoter. The Allottee shall not put or install anything on the façade of the building.</p>
+<p style="text-align:left;margin-top:6.75pt">&nbsp;</p>
+<p style="text-align:left;margin-left:53.5pt;text-indent:-28.5pt;line-height:1"><span class="num" style="width:28.5pt">29.</span>The Allottee shall not modify or replace windows and frames of windows of each Unit.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:18pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">30.</span>The Allottee shall keep his/her Unit adequately insured against loss or damage by any calamity including fire, flood, earthquake, storm, tempest, aircraft collision, riot, sabotage or the like to the full value of the Unit.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.5pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">31.</span>The Allottee shall maintain at its own costs, the Unit in the same good condition, state and order in which it is delivered to the Allottee and shall abide by all bye laws, rules and regulations of the government, the [Ahmedabad Urban Development Authority, Ahmedabad Municipal Corporation] and any other authorities, local bodies or utility companies as the case maybe and the Society, and shall also attend to answer and be responsible for all actions and violations of any of the conditions or rules or bye laws and shall observe and perform all the covenants contained in this Deed.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.75pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">32.</span>With respect to maintenance of the said Unit, the Project and the Shantigram Township, the Promoter shall not be responsible for any consequences or liability on account of failure, negligence, obstruction, alteration, modification, restraint or improper use by any or all the owners, service providers or their agents with regards to the fire equipments, fire protection systems, their supporting equipments, </p>
+</div>
+
+<!-- ===== Word page section 20 ===== -->
+<div class="pg">
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.9pt;margin-top:3.9pt;line-height:1.5">pollution control and other general safety equipments, related facilities and service maintenance contracts, certificates, licenses, permits, permission and insurance. The Allottee(s) shall ensure that periodical inspections of all such equipments and facilities are made by them so as to ensure proper functioning of all such equipment.</p>
+<p style="text-align:left;margin-top:6.05pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.4pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">33.</span>In accordance with due compliance of the rules of the local authority and the standards laid down by the Fire Department, an appropriate Fire Fighting System has been installed in the Building. The Allottee hereby confirms that the responsibility for the maintenance, repair and proper up – keep of the firefighting system shall be that of the Allottees / unitholders in that building and any loss, damage, injury, accident, death caused by a fire break out or due to functioning/ non-functioning/mal-functioning of the firefighting system, shall be the sole responsibility of the Allottee along with other allottees / unitholders in that building and no demand/action/claims whatsoever in respect of the same shall be made against the Promoter. The Allottee hereby acknowledges that in terms of the applicable law it shall be the responsibility of the unitholders / owners of a Unit to ensure that the fire prevention and safety provisions in a Unit are kept in good working conditions at all times. It will be the responsibility of the Allottees / unitholders of a building to ensure compliance of all the applicable law with respect to fire fighting in their concerned unit at their own cost.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.6pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">34.</span>The lift facility, in the building, shall be used economically. The Allottee shall ensure that due care and caution is exercised while using the lifts and the same is not misused. The Allottee acknowledges and confirms that all the lifts installed in the building are of the good quality, standards and that all necessary permits and authorizations for its usage have been obtained. The Allottee further acknowledges that, in spite of the above, in case of any injury or accident or the like from the resultant use or misuse or otherwise of the lifts, the Promoter shall not be liable for the same as the control, operations and maintenance of such lifts shall not be in the hands of the Promoter. The Allottee hereby acknowledge and agree that, they shall not demand/shall not be entitled to demand any damages/compensation from the Promoter in this regard. The Allottee hereby acknowledges that in terms of applicable law, it shall be the responsibility of the allottees / unitholders of a building to ensure that the lifts are kept in good condition and repair, ensuring its safe use at all times.</p>
+<p style="text-align:left;margin-top:6.85pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.45pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">35.</span>The Allottee hereby agrees that the common stairs, veranda, lobbies and other such areas of the Unit shall always belong to all the said unit holder/s or owner/s of the respective unit exclusively and in case where there are more than one unit holder or owner, such aforesaid rights shall be proportionate to the</p>
+</div>
+
+<!-- ===== Word page section 21 ===== -->
+<div class="pg">
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.7pt;margin-top:3.9pt;line-height:1.5"> carpet area owned by every said unit holder/owner in Unit. The Allottee shall not construct any temporary or permanent construction on the terrace of the buildings in the Project.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:2.55pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.45pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">36.</span>The Allottee hereby irrevocably agrees that the Promoter alone shall have the absolute rights to undertake and carry out all future advertisement, publicity and communications related work through their advertising agency for publicity/ advertisement of or in connection with the Project. The Allottee further agrees that the Promoter and their agents shall be entitled to install hoardings, LCD Screens, video walls or any other audio-video modes of advertisement/publicity of or in connection with the Project. The Promoter shall be entitled to use any/all portion of the outer wall or boundary i.e., outer surface of the premises or of the entire building or on terraces for the above purposes including placing/ affixing/ printing any advertisement/ signs/ decorative neon lights or the like even after the date of execution of this Deed.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.5pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">37.</span>That the Allottee shall permit the Promoter/Society, its employees, engineers, surveyors and agents and persons working through or under them and others, at all reasonable times, subject to a notice of at least 24 (twenty-four) hours (except in cases of emergency) to enter in to and upon his/her/its/their Unit and any part thereof for the purpose of repairing of the Unit and for repairing cables, water lines and covers, gutters, wires, walls, structures and other conveniences belonging thereto or services used in the Unit and also for the purpose of laying down, maintaining, repairing, testing, drainage, gas and water pipes and electric wires and for similar purposes and also for the purposes of cutting of the supply of water to the Unit or any other property in the Project in respect whereof the unitholders of such other units as the case may be shall have committed default in paying its share of maintenance charges, taxes, electricity charges and the other outgoings and breach of rules and resolutions of the Society.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.75pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">38.</span>The Allottee is aware that sometimes the leakage of water from the toilets, bathrooms and wet areas may happen in the Unit as well as from the neighboring units. Leaked water/moisture may appear on the walls of the Unit and that may deteriorate the paint and plaster on the walls. Allottee are aware that water being a substance in liquid state is likely to escape, resulting into its leakage. Even if all safety measures are taken to seal the joints of pipes, sometimes it cannot be avoided. Leakage may be due to various reasons not connected with construction and cannot be construed to be defects.</p>
+</div>
+
+<!-- ===== Word page section 22 ===== -->
+<div class="pg">
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.55pt;margin-top:3.9pt;line-height:1.5">Allottee agree that the Promoter shall not be liable for any damage in the Unit due to leakage of water and its various other after effects. However, the Allottee hereby undertakes to get repaired the toilets and wet areas at its own cost/expense in case such complaint is made.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.4pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">39.</span>The Allottee hereby acknowledges that even after the Society has been formed with respect to the Project, the Promoter shall be entitled to sell or in any other manner transfer the un-sold units(s) in the Project to any prospective allottee on such terms and conditions as it may deem fit and such allottee /transferee of un-sold units shall be entitled to become member of the Society and use all Common Areas and Facilities in the Project with other unitholders/allottees. It is expressly agreed between the Parties and the Allottee hereby agrees and confirms that the Promoter shall not be liable to pay maintenance and any other charges of whatsoever nature on the unsold units in the Project.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:18.2pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">40.</span>The Promoter shall have right and free access to visit the unsold inventory / units with prospective buyers and the Allottee/Society/Association of Allottees shall have no objection for the same.</p>
+<p style="text-align:left;margin-top:6pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.45pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">41.</span>The Allottee hereby acknowledges and agrees that the possession of the Common Areas and Facilities of the Project shall be with the Society. The Allottee/s is/are aware that the other units situated in the Project shall be transferred in future and agreements and sale deeds/conveyance deeds will be made in favor of such other allottees and hence, all the owners shall have undivided proportionate interest in the Project Land, common facilities, areas and amenities and shall be entitled to use and enjoy them jointly subject to the terms mentioned herein.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.55pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">42.</span>The Allottee and or his/her/its successors, assigns, heirs, transferees or the like, subject to the rules and regulations of the Society shall duly execute all such applications, instruments and documents or the like and further do all such acts, deeds, matters and things as so required by the Society. The Allottee agrees and confirms, that its successors, assigns, heirs, transferees and or the like shall all be bound by all the covenants contained herein in this Deed and any corresponding obligations arising out of the same. Any future transfer, lease, license, assignment or devolution of the Allottee’s rights, title and or interest in the Unit in favor of any other person shall be subject to and with the provisions of this Deed.</p>
+</div>
+
+<!-- ===== Word page section 23 ===== -->
+<div class="pg" style="padding-top:20pt">
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.6pt;text-indent:-28.5pt;margin-top:4.15pt;line-height:1.5"><span class="num" style="width:28.5pt">43.</span>The Allottee hereby represents that he/she has seen, verified and satisfied with all the documents pertaining to the Project and the Shantigram Township and its development and further covenants and assures that he/she shall not raise any requisition for further documents or objection to the title and/or the rights of the Promoter/Society in relation to the Project Land on any ground whatsoever.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:2.55pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.6pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">44.</span>The Allottee shall also abide by the building rules, regulations and bye-laws for the time being in force of the concerned Government.</p>
+<p style="text-align:left;margin-top:6.75pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.4pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">45.</span>The Allottee shall be entitled to transfer/sell, assign, convey, rent, mortgage, charge or in any way encumber or deal with or dispose of the Unit or to assign, underlet or part with its interest under or benefit of this Deed or any part thereof in the Unit, subject to the prior written consent of the Promoter / Society, as the case may be, and such approval shall not be withheld, unless the Allottee is in any breach or default of any of the covenants and/or corresponding obligations arising out of this Deed or any other agreements entered into with the Society or its rules, resolution or like, as the case may be or if the activities of the transferor or transferee are prejudicial to the interest of the Project or the Society. In case of any lease, rent or license, it shall be the responsibility of the Allottee to inform about the same to any concerned authority including the local Police Station, if so required under law.</p>
+<p style="text-align:left;margin-top:6.85pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:18.1pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">46.</span>In case of any breach or default or failure to perform any of the covenants and corresponding obligations arising out of this Deed by the Allottee, the Promoter and/or the Society shall be entitled to specifically enforce and seek performance of such covenants and/or corresponding obligations.</p>
+<p style="text-align:left;margin-top:6.75pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.5pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">47.</span>If the Allottee has damaged or caused to have damaged any of the common properties / amenities / facilities of the Project or the Allottee is found to have committed breach of any of the covenants and/or corresponding obligations under this Deed, the Promoter and/or the Society shall be entitled to seek remedial actions and/or rectification by the Allottee of such breach or damage caused. If the Allotee fails to rectify or remedy the breach or failure to perform its obligations, the Promoter and/or the Society shall have the right to rectify or remedy the same and recover the cost thereof from the Allottee. </p>
+</div>
+
+<!-- ===== Word page section 24 ===== -->
+<div class="pg">
+<p style="text-align:left;margin-left:53.5pt;margin-right:15.45pt;margin-top:3.9pt;line-height:1.5">This shall be without prejudice to the right of the Promoter and/or Society as available under applicable law.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.5pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">48.</span>The Allottee, on becoming a member of the Society, shall ensure that the Society adheres to the terms of this Deed, the AFS and any such other document pertaining to the sale and purchase of the Unit, in letter and spirit and in furtherance thereto, the Allottee shall take such steps / actions, including using his/her/its voting rights, as are necessary to (i) protect the rights of the Promoter as referred to under this Deed, the AFS and any such other document pertaining to the sale and purchase of the Unit and (ii) comply with, and adhere to, the provisions of this Deed, the AFS and any such other document pertaining to the sale and purchase of the Unit. The Allottee shall cast its vote in the Society in such a manner that the Allottee ensures compliance of all the terms of this Deed, the AFS and any such other document pertaining to the sale and purchase of the Unit.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:2.55pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.9pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">49.</span>If the Allottee or its transferee commits breach of any of the covenants, representations and warranties herein contained then the Promoter/Society shall be entitled to levy necessary penalty/fine for such breach and the Promoter/Society shall also direct the Allottee to take necessary corrective steps to remedy the breach of conditions herein contained.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:left;margin-left:54pt;text-indent:-35.5pt;line-height:1"><span class="num" style="width:35.5pt">III.</span><span style="font-weight:bold">Rules</span></p>
+<p style="text-align:left;margin-top:3.25pt">&nbsp;</p>
+<p style="text-align:left;margin-left:54pt;line-height:1.5">The Allottee shall strictly comply with the following rules pertaining to the said Unit, Project and Shantigram Township:</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:3.25pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:90.05pt;margin-right:17.65pt;text-indent:-31.55pt;line-height:1.5"><span class="num" style="width:31.55pt">1.</span>Allottee shall not make or permit any disturbing noises in the Project and Shantigram Township or do or permit anything to be done therein which will interfere with the rights, comfort or convenience of other Allottees in the Project/Shantigram Township. Allottee shall not use any loudspeaker in the Unit if the same shall disturb or annoy other occupants of the Project/Shantigram Township.</p>
+</div>
+
+<!-- ===== Word page section 25 ===== -->
+<div class="pg">
+<p style="text-align:justify;margin-left:90.05pt;margin-right:17.8pt;text-indent:-18pt;margin-top:3.9pt;line-height:1.5"><span class="num" style="width:18pt">2.</span>No shades, awnings, window guards, ventilators, grills, sliding windows, air conditioning drainpipes or air conditioning devices shall be used in or outer side of the Unit except as has been approved by the Promoter. The Allottee shall not install any other air-conditioning system, AC or cooling system, in his Unit, and shall utilize only the centralized air-conditioning provided by the Promoter in his Unit. The Allottee shall not also install any outer unit of the air conditioning anywhere in or around the Unit. In case of the Allottee doing so, the same shall be treated as unauthorized and it shall be liable to be removed and subject to other necessary actions by the Society/Promoter/Cooling Service Provider including recovery of any damages, losses at the sole cost of the Allottee.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:90.05pt;margin-right:17.95pt;text-indent:-31.55pt;line-height:1.5"><span class="num" style="width:31.55pt">3.</span>No sign, notice or advertisement shall be inscribed or exposed on or at a window or other part of the Project/Shantigram Township except such, as shall have been approved by the Promoter, nor shall anything be projected out of any window of the said Unit without similar approval.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:left;margin-left:90pt;text-indent:-31.5pt;line-height:1"><span class="num" style="width:31.5pt">4.</span>Windows and frames of windows of each unit should not be modified or replaced.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:justify;margin-left:90.05pt;margin-right:17.65pt;text-indent:-31.55pt;line-height:1.5"><span class="num" style="width:31.55pt">5.</span>Water-closets and other water apparatus in the Project shall not be used for any purpose other than those for which they were constructed nor shall any sweepings, rubbish, rags or any other article be thrown into the same. Any damage resulting from misuse of any of the water-closets or apparatus shall be paid for by the Allottee.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:90.05pt;margin-right:18pt;text-indent:-31.55pt;line-height:1.5"><span class="num" style="width:31.55pt">6.</span>No bird or animal, dogs, cats or any other pets shall be kept or harboured in the common areas of the Project/Shantigram Township. Encroachment of common area in front of the main entrance door is not permitted. In no event shall dogs and other pets be permitted on the Common Areas and Facilities of the Project unless accompanied by their respective owner.</p>
+<p style="text-align:left;margin-top:6.75pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:90.05pt;margin-right:17.75pt;text-indent:-31.55pt;line-height:1.5"><span class="num" style="width:31.55pt">7.</span>Garbage and refuse from the Unit shall be deposited in such place and at such time and in such manner as the Promoter/ Society may direct. The Allottee will be responsible to ensure that the garbage and refuse are collected and disposed in a proper manner. That the dry and wet garbage shall be separated, and the wet garbage generated in the building/wing shall be treated separately on the Project Land by Allottee and other unit occupants of the building.</p>
+</div>
+
+<!-- ===== Word page section 26 ===== -->
+<div class="pg" style="padding-top:20pt">
+<p style="text-align:justify;margin-left:90.05pt;margin-right:18.05pt;text-indent:-31.55pt;margin-top:4.15pt;line-height:1.5"><span class="num" style="width:31.55pt">8.</span>No vehicle belonging to an Allottee or guest, tenant or employee of the Allottee shall be parked in the open space or in such manner as to impede or prevent ready access to the entrance of the Project.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:90.05pt;margin-right:18.15pt;text-indent:-31.55pt;line-height:1.5"><span class="num" style="width:31.55pt">9.</span>The lobbies, entrances and stairways of the Project shall not be obstructed or used for any purpose other than ingress to and egress from the Unit.</p>
+<p style="text-align:left;margin-top:6.75pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:90.05pt;margin-right:17.85pt;text-indent:-31.55pt;line-height:1.5"><span class="num" style="width:31.55pt">10.</span>No article shall be allowed to be placed in the staircase landings or fire towers or fire refuge area nor shall anything be hung or shaken from the floor, windows, terraces or balconies or place upon the window grills of the Project. No plant pots, artificial grass, plants, sheds, hanging pots shall be allowed to place in the passage, balconies or frontage of units without the prior approval of the Promoter/Society. No fences, plastic sheds or partitions shall be placed or affixed to any terrace/balconies without the prior approval of the Promoter/Society.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:left;margin-left:90pt;text-indent:-31.5pt;line-height:1"><span class="num" style="width:31.5pt">11.</span>No aerial shall be attached to or hung from the exterior of the Unit.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-left:90pt;text-indent:-31.5pt;line-height:1"><span class="num" style="width:31.5pt">12.</span>These rules may be added to, amended or repealed at any time by the Promoter / Society.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:3.3pt">&nbsp;</p>
+<p style="text-align:left;margin-left:54pt;text-indent:-33.75pt;line-height:1"><span class="num" style="width:33.75pt">IV.</span><span style="font-weight:bold">Representations, Warranties and Covenants of the Promoter</span></p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-left:54pt">The Promoter doth hereby represents, warrants, covenants and undertakes as under:</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.6pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">1.</span>The Promoter doth hereby for itself, its successors and assigns covenant with the Allottee that notwithstanding any act, deed, matter or thing whatsoever by the Promoter or any of their ancestors or testators or any person or persons lawfully, or equitably claiming by, from, through, under him or them or omitted or knowingly suffered to the contrary the Promoter has good right, full power and absolute authority to allot, grant and assure the Unit hereby granted / conveyed unto and to the use of the Allottee in the manner aforesaid and subject to the terms and conditions stated in this Deed and also subject to rules, regulations and resolutions of the Society.</p>
+</div>
+
+<!-- ===== Word page section 27 ===== -->
+<div class="pg" style="padding-top:20pt">
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.9pt;text-indent:-28.5pt;margin-top:4.15pt;line-height:1.5"><span class="num" style="width:28.5pt">2.</span>The Promoter has all rights and authority under law to convey, grant, release and assure the Unit hereby conveyed, granted, released or assured or intended so to be unto and to the use of the Allottee in the manner aforesaid and subject to the covenants and or corresponding obligations under this Deed and also subject to the rules, regulations and resolutions of the Society.</p>
+<p style="text-align:left;margin-top:10.05pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.75pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">3.</span>The Allottee may at all times hereafter peacefully and quietly enter upon, occupy, possess and enjoy the Unit and receive the rents and profits thereof and of every part there to and for his/her/its/their use and benefit without any suit, eviction, interruption, claim or demand whatsoever from or by the Promoter or any person through or under it.</p>
+<p style="text-align:left;margin-top:0.05pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.7pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">4.</span>The Unit and Project Land and construction thereon or any part thereof is not under any acquisition, requisition or reservation for any purpose whatsoever. No one has any right of maintenance or otherwise from and over the Unit and that Unit is free from any encumbrances, mortgages, lien or charge of any nature whatsoever and that the Promoter has not taken any loan or financial assistance of any nature from anyone by creating charge over the Unit or its title deeds. Therefore, the Unit is free from any mortgage or charge.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.55pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">5.</span>If within a period of 5 (five) years from date of actual possession, the Allottee brings to the notice of the Promoter any structural defect in the Unit or any defects on account of workmanship, quality or provision of service, then wherever possible, such defects shall be rectified by the Promoter at its own cost and in case it is not possible to rectify such defects, then the Allottee shall be entitled to receive from the Promoter, compensation equal to the cost to cure / rectify such defect. Provided that the Promoter shall not be liable to rectify any defect or for payment of any compensation in the following cases:</p>
+<p style="text-align:left;margin-left:74.8pt;margin-right:18.05pt;text-indent:-23.55pt;margin-top:6.05pt;line-height:1.5"><span class="num" style="width:23.55pt">i.</span>If the cause of any such defect is not attributable to the Promoter or are because of Force Majeure events and or beyond the control of the Promoter;</p>
+<p style="text-align:left;margin-left:74.8pt;margin-right:18.2pt;text-indent:-26.3pt;line-height:1.5"><span class="num" style="width:26.3pt">ii.</span>In case of natural wear and tear and/or damage resulting from rough handling, improper use or unauthorized modification;</p>
+<p style="text-align:left;margin-left:74.8pt;margin-right:18.15pt;text-indent:-29.05pt;margin-top:0.05pt;line-height:1.5"><span class="num" style="width:29.05pt">iii.</span>if such defects/ damage has occurred by act of negligence of Allottee, including while carrying out any internal changes to the Unit.</p>
+</div>
+
+<!-- ===== Word page section 28 ===== -->
+<div class="pg">
+<p style="text-align:justify;margin-left:74.8pt;margin-right:17.7pt;text-indent:-29.05pt;margin-top:3.9pt;line-height:1.5"><span class="num" style="width:29.05pt">iv.</span>In case where guarantees and warrantees are provided by the third parties, the same shall be extended to the Allottee. The Promoter shall not be liable for any such warrantees and guarantees which shall be on such terms and conditions as provided for by the third party. Further where the manufacturer guarantee</p>
+<p style="text-align:justify;margin-left:74.8pt;margin-right:17.55pt;margin-top:0.05pt;line-height:1.5">/ warranty as provided by the third party ends before the defects liability period and such warranties are covered under the maintenance of the Unit, and if the annual maintenance contracts or applicable licenses are not executed/renewed by the Allottee / Society, the Promoter shall not be responsible for any defects occurring due to the same;</p>
+<p style="text-align:justify;margin-left:74.8pt;margin-right:17.95pt;text-indent:-26.3pt;line-height:1.5"><span class="num" style="width:26.3pt">v.</span>The Society or the Allottee has not adhered to maintenance schedule and operating manual as prescribed by the manufacturer/Promoter.</p>
+<p style="text-align:justify;margin-left:74.8pt;margin-right:17.6pt;text-indent:-29.05pt;line-height:1.5"><span class="num" style="width:29.05pt">vi.</span>The Allottee has carried out any alterations of any nature in the Unit which shall include but not be limited to alterations in columns, beams etc. or in the fittings therein, pipes, water supply connections or any erection or alteration in the bathroom, toilet etc. If any of such work/s is/are carried out then the defect liability of the Promoter automatically shall become void.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:18.2pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">6.</span>The Promoter shall transfer the proportionate, undivided title of the Project Land to the Allottee but shall handover peaceful possession of the Project Land, the Common Areas and Facilities to the Society.</p>
+<p style="text-align:left;margin-top:6.75pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.8pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">7.</span>The Promoter has duly paid and discharge all applicable government dues, rate, charges and taxes including without limitation Panchayat taxes, AMC/AUDA cesses, revenue taxes and the like in respect of the Unit and/or the Project to the competent authorities till the time Building Use permission is obtained.</p>
+<p style="text-align:left;margin-top:0.05pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:18.3pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">8.</span>The Promoter shall have no claim/right on terrace rights after Building Use permission has been obtained, such rights if any, will be enclosed by the society of buyers.</p>
+<p style="text-align:left;margin-top:6.75pt">&nbsp;</p>
+<p style="text-align:left;margin-left:54pt;text-indent:-29pt;line-height:1"><span class="num" style="width:29pt">V.</span><span style="font-weight:bold">Other Terms</span></p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:0.05pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:18.2pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">1.</span>All the covenants, terms, conditions, stipulations and provisions of this Deed have been agreed and acknowledged by the Allottee and the Allottee shall ensure that the same shall be binding to any of the subsequent allottee/s of the Unit, in case of a transfer, assignment or devolution, as the case may be.</p>
+</div>
+
+<!-- ===== Word page section 29 ===== -->
+<div class="pg-last">
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.6pt;text-indent:-28.5pt;margin-top:3.9pt;line-height:1.5"><span class="num" style="width:28.5pt">2.</span>The Project shall always be known as “INSPIRE CORPORATE CAPITAL”. This name shall not be changed under any circumstances by the Allottee and other unit holders in the Project either by themselves or through the Society. Any other development on the Larger Land may also be known as “INSPIRE CORPORATE CAPITAL” and the Allottee shall not dispute the same in future.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.5pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">3.</span>The Unit is situated outside the area covered by the Gujarat Prohibition of Transfer of Immovable Property and Provisions for Protection of Tenants from Eviction from Premises in Disturbed Area Act, 1991 and therefore, no prior permission of the Collector of Ahmedabad is required to be obtained under the aforesaid Act for the transfer of conveyance thereof under this Deed.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.6pt;text-indent:-28.5pt;line-height:1.5">
+    <span class="num" style="width:28.5pt">4.</span>
+    The expenses of this Deed including without limitation applicable Stamp Duty,
+    Additional Stamp Duty (if any) on any count, Registration fees,
+    miscellaneous expenses and the like shall be borne by the Allottee alone.
+    In the event that, any document is required to be executed for transfer of
+    proportionate undivided share in favour of Society, then the Allottee shall
+    execute such document and bear and pay the requisite stamp duty and
+    registration fees there on. As per prevailing Gujarat Stamp (Amendment) Act,
+    2019 4.90% stamp duty i.e., Rs.
+    <span style="font-weight:bold;text-decoration:underline">
+        <apex:outputText value="{0,number,#,##0}">
+            <apex:param value="{!stampdutyAmt}"/>
+        </apex:outputText>
+    </span>/- (Rupees
+    <span style="font-weight:bold;text-decoration:underline">
+        {!stampdutyAmtInWord}
+    </span>
+    Only) has been affixed on this Deed.
+</p>
+</div>
+
+<!-- ===== Word page section 31 ===== -->
+<div class="pg" style="padding-top:24pt">
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.55pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">5.</span>If any provision of this Deed shall be determined to be void or unenforceable under the applicable laws, such provisions of this Deed shall be deemed amended or deleted in so far as reasonably inconsistent with the purpose of this Deed and to the extent necessary to conform to the applicable laws as the case may be, and the remaining provisions of this Deed shall remain valid and enforceable as applicable at the time of execution of this Deed.</p>
+<p style="text-align:left;margin-top:6.75pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:18.05pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">6.</span>All the provisions of the AFS with respect to use, possession, ownership and occupancy of the Unit, the Project and Shantigram Township shall continue to survive and binding on the Allottee and the same shall be deemed to be reproduced herein this Deed and shall form an integral part of this Deed.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:18.15pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">7.</span>Words / terms capitalized and not defined in this Deed shall have the same meaning as is ascribed to them in the AFS and terms / words not capitalized shall have the meaning ascribed to them in RERA.</p>
+</div>
+
+<!-- ===== Word page section 32 ===== -->
+<div class="pg" style="padding-top:20pt">
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.5pt;text-indent:-28.5pt;margin-top:4.15pt;line-height:1.5"><span class="num" style="width:28.5pt">8.</span>All notices, communication, letter, correspondence etc. to be served on the Allottee and the Promoter as contemplated by this Deed shall be deemed to have been duly served if sent to the Allottee or the Promoter by Registered Post A.D., standard courier with receipt acknowledgement or notified Email ID, at their respective addresses specified below:</p>
+<p style="text-align:left;margin-left:90.05pt;margin-top:10.05pt"><span style="font-weight:bold">Allottee:</span></p>
+<p style="text-align:left;margin-top:3.25pt">&nbsp;</p>
+<p style="text-align:left;margin-left:91.8pt">Viz.</p>
+<p style="text-align:left;margin-left:126.05pt;margin-top:6pt">
+    <span style="font-weight:bold">Address: </span>
+    {!applicant.builderopedia__Permanent_Address__Street__s},
+    {!applicant.builderopedia__Permanent_Address__City__s},
+    {!permanentState}
+    {!applicant.builderopedia__Permanent_Address__PostalCode__s},
+    {!permanentCountry}.
+</p>
+<p style="text-align:left;margin-left:125.55pt;margin-right:18pt;margin-top:6.75pt;line-height:1.5">
+    <span style="font-weight:bold">Email ID: </span>
+    {!applicantEmail}
+    <span style="font-weight:bold"> Phone No: </span>
+    {!applicantPhone}
+</p>
+<p style="text-align:left;margin-top:6.05pt">&nbsp;</p>
+<p style="text-align:left;margin-left:93.05pt"><span style="font-weight:bold">Promoter:</span></p>
+<p style="text-align:left;margin-left:121.05pt;margin-right:135.9pt;margin-top:6pt;line-height:1.5"><span style="font-weight:bold">ADANI ESTATE MANAGEMENT PRIVATE LIMITED, </span>CBD BUILDING, SHANTIGRAM TOWNSHIP, S.G.HIGHWAY, AHMEDABAD – 38242.</p>
+<p style="text-align:left;margin-left:121.05pt"><span style="font-weight:bold">Email ID: </span>customercare@shantigram.com</p>
+<p style="text-align:left;margin-left:121.05pt;margin-top:6.75pt"><span style="font-weight:bold">Phone No: </span>079-25556700</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:0.05pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:54pt;margin-right:17.9pt;line-height:1.5">It shall be the duty of the Allottee and the Promoter to inform each other of any change in address subsequent to the execution of this Deed in the above address by Registered Post failing which all communications and letters posted at the above address shall be deemed to have been received by the Promoter or the Allottee, as the case may be.</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.95pt;text-indent:-28.5pt;margin-top:10pt;line-height:1.5"><span class="num" style="width:28.5pt">9.</span>Dispute Resolution: To the extent that the Gujarat Real Estate Regulatory Authority may have exclusive jurisdiction under the applicable provisions of RERA, all disputes between the Parties shall be brought before and be adjudicated by the Gujarat Real Estate Regulatory Authority.</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:18.3pt;text-indent:-28.5pt;margin-top:0.05pt;line-height:1.5"><span class="num" style="width:28.5pt">10.</span>Subject to the aforesaid, this Deed shall be governed by the laws of India and the courts at Ahmedabad, Gujarat shall have exclusive jurisdiction in respect of all disputes arising out of or in connection with any matter set out hereinabove.</p>
+</div>
+
+<!-- ===== Word page section 33 ===== -->
+<div class="pg" style="padding-top:20pt">
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.55pt;text-indent:-28.5pt;margin-top:4.15pt;line-height:1.5"><span class="num" style="width:28.5pt">11.</span>Any delay tolerated or indulgence shown by the Promoter/ Society, in enforcing the terms, conditions, covenants, stipulations and/or provisions of this Deed, or any forbearance, or giving of time, to the Allottee by the Promoter/Society, shall not be treated/construed/considered, as a waiver or acquiescence on the part of the Promoter/Society of any breach, violation, non-performance or non-compliance by the Allottee of any of the terms, conditions, covenants, stipulations and/or provisions of this Deed, nor shall the same in any manner prejudice, the rights / remedies of the Promoter/Society.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:18pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">12.</span>Further Assurances: Both Parties agree that they shall execute, acknowledge and deliver to the other such instruments and take such other actions, in additions to the instruments and actions specifically provided for herein, as may be reasonably required in order to effectuate the provisions of this Deed or of any transaction contemplated herein or to confirm or perfect any right to be created or transferred hereunder or pursuant to any such transaction.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.7pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">13.</span>Severability: If any provision of this Deed shall be determined to be void or unenforceable under the Real Estate (Regulation and Development) Act, 2016 or the Rules and Regulations made thereunder or under other applicable laws, such provisions of the Deed shall be deemed amended or deleted in so far as reasonably inconsistent with the purpose of this Deed and to the extent necessary to conform to said Act or the Rules and Regulations made thereunder or the applicable law, as the case may be, and the remaining provisions of this Deed shall remain valid and enforceable as applicable at the time of execution of this Deed.</p>
+<p style="text-align:left;margin-top:6.05pt">&nbsp;</p>
+<p style="text-align:left;margin-left:53.5pt;text-indent:-28.5pt;line-height:1"><span class="num" style="width:28.5pt">14.</span>Except where the context requires otherwise:</p>
+<p style="text-align:left;margin-top:3.25pt">&nbsp;</p>
+<p style="text-align:left;margin-left:74.75pt;text-indent:-23.5pt;line-height:1"><span class="num" style="width:23.5pt">i.</span>the Recitals to this Deed contained hereinabove shall constitute an integral part of this Deed;</p>
+<p style="text-align:left;margin-left:74.8pt;margin-right:18.3pt;text-indent:-26.3pt;margin-top:6.75pt;line-height:1.5"><span class="num" style="width:26.3pt">ii.</span>headings are for convenience only and shall not affect the construction or interpretation of any provision of this Deed;</p>
+<p style="text-align:left;margin-left:74.8pt;margin-right:18pt;text-indent:-29.05pt;margin-top:0.05pt;line-height:1.5"><span class="num" style="width:29.05pt">iii.</span>where a word or phrase is defined, other parts of speech and grammatical forms and the cognate variations of that word or phrase shall have corresponding meanings;</p>
+<p style="text-align:left;margin-left:74.75pt;text-indent:-29pt;line-height:1"><span class="num" style="width:29pt">iv.</span>words importing the singular shall include plural and vice versa;</p>
+<p style="text-align:left;margin-left:74.75pt;text-indent:-26.25pt;margin-top:6.75pt;line-height:1"><span class="num" style="width:26.25pt">v.</span>the Annexures and Schedules hereto shall constitute an integral part of this Deed;</p>
+</div>
+
+<!-- ===== Word page section 34 ===== -->
+<div class="pg">
+<p style="text-align:left;margin-left:74.75pt;text-indent:-29pt;margin-top:3.9pt;line-height:1"><span class="num" style="width:29pt">vi.</span>any term not defined here specifically shall have the meaning ascribed to it in RERA;</p>
+<p style="text-align:left;margin-left:74.8pt;margin-right:18.1pt;text-indent:-31.8pt;margin-top:6.75pt;line-height:1.5"><span class="num" style="width:31.8pt">vii.</span>all words (whether gender-specific or gender neutral) shall be deemed to include each of the masculine, feminine and neuter genders;</p>
+<p style="text-align:left;margin-left:74.75pt;text-indent:-31.75pt;margin-top:0.05pt;line-height:1"><span class="num" style="width:31.75pt">viii.</span>any reference to Allottee shall mean reference to all Allottees in case if there are more than one Allottee.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:justify;margin-left:53.5pt;margin-right:17.5pt;text-indent:-28.5pt;line-height:1.5"><span class="num" style="width:28.5pt">15.</span>Stamp Duty and Registration Charges: The cost and expenses of applicable stamp duty and registration and legal charges, fees, other miscellaneous expenses with respect to this Conveyance Deed and any other such document with respect to the Unit shall be solely borne by the Allottee only. The Allottee/s will also be responsible to pay additional stamp duty, registration fees, penalty, fine etc. if asked for by stamp duty valuation authority under the Stamp Act as well as under the Registration Act.</p>
+<p style="text-align:left;margin-top:9.05pt">&nbsp;</p>
+<p style="text-align:left;margin-left:18pt">The schedules above referred to are mentioned hereunder:</p>
+</div>
+
+<!-- ===== Word page section 35 ===== -->
+<div class="pg" style="padding-top:24pt">
+<p style="text-align:left;margin-top:11.7pt">&nbsp;</p>
+<p style="text-align:center;margin-left:19.7pt;margin-right:19.6pt"><span style="font-weight:bold;text-decoration:underline">FIRST SCHEDULE</span></p>
+<p style="text-align:center;margin-left:19.6pt;margin-right:19.6pt;margin-top:9pt"><span style="font-weight:bold;text-decoration:underline">(Description of the Project Land)</span></p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:10pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:26pt;margin-right:25.25pt;line-height:1.5">All those piece and parcels of Non-agricultural lands being (1) part land admeasuring 816.93 sq. mtrs. out of total land admeasuring 5,059 sq. mtrs. in Block No. 42/3 (presently comprised in City Survey No. NA 42/3), and (2) part land admeasuring 7,786.79 sq. mtrs. out of total land admeasuring 26,810 sq. mtrs. in Block No. 43/1/2 (presently comprised in City Survey No. NA 39 Paiki), in aggregate admeasuring about 8,603.72 sq. mtrs. (equivalent to 92,610 sq. ft.) situated within the limits of the Village: Khoraj, Taluka and District: Gandhinagar, City Survey Office: Gandhinagar, Ward: Khoraj (Binkheti), Sheet No. NA99, Sub-District Registration at Gandhinagar.</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:5.3pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:26pt"><span style="font-weight:bold">The Project Land is bounded by:</span></p>
+<p style="text-align:left;margin-left:26pt;margin-top:12.85pt"><span style="font-size:11pt;font-family:'Times New Roman',Times,serif">On or Towards East by: Khoraj 43/1/2</span></p>
+<p style="text-align:left;margin-left:26pt;margin-right:291.1pt;margin-top:12.35pt;line-height:1.979"><span style="font-size:11pt;font-family:'Times New Roman',Times,serif">On or Towards West by: Khoraj Block Nos. 42/2 &amp; 42/3 On or Towards North by: Khoraj 47</span></p>
+<p style="text-align:left;margin-left:26pt;line-height:12.6pt"><span style="font-size:11pt;font-family:'Times New Roman',Times,serif">On or Towards South by: 18 mt. wide road</span></p>
+</div>
+
+<!-- ===== Word page section 36 ===== -->
+<div class="pg" style="padding-top:20pt">
+<p style="text-align:center;margin-left:19.95pt;margin-right:19.6pt;margin-top:4.15pt"><span style="font-weight:bold;text-decoration:underline">SECOND SCHEDULE</span></p>
+<p style="text-align:center;margin-left:19.9pt;margin-right:19.6pt;margin-top:6.8pt"><span style="font-weight:bold;text-decoration:underline">(Description of the Unit)</span></p>
+<p style="text-align:left;margin-top:3.25pt">&nbsp;</p>
+<p style="text-align:justify;margin-left:24pt;margin-right:48.15pt;line-height:1.5">All that immovable commercial unit being Unit No. <span style="text-decoration:underline">{!unitName}</span>, admeasuring <span style="text-decoration:underline">{!unitWashArea}</span>sq. mtrs. (equivalent to <span style="text-decoration:underline">{!areaInFeet}</span>sq. ft.) of Carpet Area having exclusive open terrace admeasuring <span style="font-weight:bold;text-decoration:underline">“</span><span style="font-weight:bold;text-decoration:underline">
+    {!unitRecord.Terrace_Area_in_sq_mt__c}
+</span>
+<span style="font-weight:bold">” </span>sq. mtrs. (equivalent to <span style="font-weight:bold;text-decoration:underline">“</span><span style="font-weight:bold;text-decoration:underline">
+    {!unitRecord.Terrace_Area_in_sq_ft__c}
+</span>
+<span style="font-weight:bold">” </span>sq. ft.) on <span style="font-weight:bold;text-decoration:underline">{!unitRecord.builderopedia__Street_Floor__r.builderopedia__Floor_Name__c}&nbsp;</span><span style="font-weight:bold">Floor</span>, in the Building <span style="font-weight:bold;text-decoration:underline">“{!Block}</span><span style="font-weight:bold">” </span>in the project <span style="font-weight:bold">“Inspire Corporate Capital” </span>in Shantigram Township, together with the proportionate undivided share of land admeasuring abou<span style="text-decoration:underline">
+    {!ROUND(unitRecord.Undivided_share_of_land_sq_mt__c, 2)}
+</span> sq. mtrs.
+(equivalent to
+<span style="text-decoration:underline">
+    {!ROUND(unitRecord.Undivided_share_of_land_sq_ft__c, 2)}
+</span> sq. ft.)) in the Project Land, situate on the land bearing Survey No: <span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>(presently comprised in City Survey No. NA39 Paiki of Village-Khoraj, Taluka- District Gandhinagar, City Survey Office: Gandhinagar, Ward: Khoraj (Binkheti), Sheet No. NA99 and Sub- District Registration at Gandhinagar Zone – 2, on the part of the Project Land as described in the First Schedule hereinabove written and the Unit, which is bounded as under:</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:12.05pt">&nbsp;</p>
+<p style="text-align:left;margin-left:18pt">
+    On or towards West by&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:
+    <span style="text-decoration:underline">
+        {!unitRecord.West__c}
+    </span>
+</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-left:18pt">
+    On or towards West by&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:
+    <span style="text-decoration:underline">
+        {!unitRecord.West__c}
+    </span>
+</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-left:18pt">
+    On or towards North by&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:
+    <span style="text-decoration:underline">
+        {!unitRecord.North__c}
+    </span>
+</p>
+<p style="text-align:left;margin-top:0.05pt">&nbsp;</p>
+<p style="text-align:left;margin-left:18pt">
+    On or towards South by&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:
+    <span style="text-decoration:underline">
+        {!unitRecord.South__c}
+    </span>
+</p>
+</div>
+
+<!-- ===== Word page section 37 ===== -->
+<div class="pg">
+<p style="text-align:center;margin-left:19.95pt;margin-right:19.6pt;margin-top:3.9pt"><span style="font-weight:bold;text-decoration:underline">THIRD SCHEDULE</span></p>
+<p style="text-align:center;margin-left:19.4pt;margin-right:19.6pt;margin-top:6.75pt"><span style="font-weight:bold;text-decoration:underline">(Description of Common Areas and Facilities)</span></p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;margin-top:4.65pt;font-size:10pt">&nbsp;</p>
+<table class="dt" style="width:382.65pt;table-layout:fixed;margin-left:97.3pt"><colgroup><col style="width:101.55pt"/><col style="width:281.1pt"/></colgroup><tr style="height:14.25pt"><td colspan="2" style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:center;margin-left:1.1pt;margin-top:0.95pt"><span style="font-size:10pt;font-weight:bold">COMPLEX LEVEL FACILITIES</span></p></td></tr><tr style="height:14.25pt"><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:center;margin-left:1.45pt;margin-top:0.95pt"><span style="font-size:10pt;font-weight:bold">AREAS</span></p></td><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:left;font-size:10pt">&nbsp;</p></td></tr><tr style="height:27.8pt"><td rowspan="4" style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:left;font-size:10pt">&nbsp;</p><p style="text-align:left;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-top:3.5pt;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-left:5.5pt"><span style="font-size:10pt">AMENITIES/FACILITIES</span></p></td><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:none;border-right:1pt solid #000"><p style="text-align:left;margin-top:3.7pt;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-left:5.5pt;line-height:11.85pt"><span style="font-size:10pt">LANDSCAPED AREA,</span></p></td></tr><tr style="height:13.5pt"><td style="border-top:none;border-left:1pt solid #000;border-bottom:none;border-right:1pt solid #000"><p style="text-align:left;margin-left:5.5pt;margin-top:0.65pt;line-height:11.85pt"><span style="font-size:10pt">SEATOUTS, CRECHE*, SALON*</span></p></td></tr><tr style="height:13.5pt"><td style="border-top:none;border-left:1pt solid #000;border-bottom:none;border-right:1pt solid #000"><p style="text-align:left;margin-left:5.5pt;margin-top:0.65pt;line-height:11.85pt"><span style="font-size:10pt">(*PROPOSED AMENITIES ARE CHARGEABLE</span></p></td></tr><tr style="height:28.9pt"><td style="border-top:none;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:left;margin-left:5.5pt;margin-top:0.65pt"><span style="font-size:10pt">&amp; ARE SUBJECT TO AVAILABILITY OF SERVICE PROVIDER)</span></p></td></tr><tr style="height:27.85pt"><td rowspan="2" style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:left;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-top:0.2pt;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-left:31.25pt;margin-top:0.05pt"><span style="font-size:10pt">SECURITY</span></p></td><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:none;border-right:1pt solid #000"><p style="text-align:left;margin-top:3.7pt;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-left:5.5pt;margin-top:0.05pt;line-height:11.85pt"><span style="font-size:10pt">GATED COMPLEX,</span></p></td></tr><tr style="height:28.9pt"><td style="border-top:none;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:left;margin-left:5.5pt;margin-top:0.65pt"><span style="font-size:10pt">CCTV SURVEILLANCE IN COMMON AREAS</span></p></td></tr><tr style="height:27.8pt"><td rowspan="3" style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:left;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-top:7.45pt;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-left:16.75pt"><span style="font-size:10pt">OTHER SERVICES</span></p></td><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:none;border-right:1pt solid #000"><p style="text-align:left;margin-top:3.7pt;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-left:5.5pt;line-height:11.85pt"><span style="font-size:10pt">PROVISION FOR FTTH,</span></p></td></tr><tr style="height:13.5pt"><td style="border-top:none;border-left:1pt solid #000;border-bottom:none;border-right:1pt solid #000"><p style="text-align:left;margin-left:5.5pt;margin-top:0.65pt;line-height:11.85pt"><span style="font-size:10pt">24X7 WATER SUPPLY,</span></p></td></tr><tr style="height:28.9pt"><td style="border-top:none;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:left;margin-left:5.5pt;margin-top:0.65pt"><span style="font-size:10pt">FIRE PROTECTION SYSTEM AS PER NORMS</span></p></td></tr><tr style="height:56.75pt"><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:left;margin-top:10.95pt;font-size:10pt">&nbsp;</p><p style="text-align:center;margin-left:1.45pt;margin-right:0.4pt"><span style="font-size:10pt">ACCREDITATION</span></p></td><td style="border-top:1pt solid #000;border-left:1pt solid #000;border-bottom:1pt solid #000;border-right:1pt solid #000"><p style="text-align:left;margin-top:10.45pt;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-left:5.5pt"><span style="font-size:10pt">PROJECT IS PROPOSED FOR IGBC GOLD RATED PRE-CERTIFICATION</span></p></td></tr></table>
+</div>
+
+<!-- ===== Word page section 38 ===== -->
+<div class="pg" style="padding-top:24pt">
+<p style="text-align:left;margin-top:6.95pt">&nbsp;</p>
+<p style="text-align:center;margin-left:19.7pt;margin-right:19.6pt"><span style="font-weight:bold;text-decoration:underline">FOURTH SCHEDULE</span></p>
+<p style="text-align:center;margin-left:19.75pt;margin-right:19.6pt;margin-top:6.75pt"><span style="font-weight:bold;text-decoration:underline">(Details of payment of Sale Consideration)</span></p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;margin-top:4.6pt;font-size:10pt">&nbsp;</p>
+
+
+<table class="dt"
+       style="width:268.5pt;
+              table-layout:fixed;
+              border-collapse:collapse;
+              margin-left:154.3pt;
+              font-size:8pt;">
+
+    <colgroup>
+        <col style="width:75pt"/>
+        <col style="width:95pt"/>
+        <col style="width:98.5pt"/>
+    </colgroup>
+
+    <!-- Header -->
+    <tr style="height:32pt">
+
+        <td style="border:1pt solid #000;
+                   text-align:center;
+                   vertical-align:middle;
+                   padding:3pt;">
+            <p style="text-align:center;font-weight:bold">
+                Cheque /<br/>
+                Payment Date
+            </p>
+        </td>
+
+        <td style="border:1pt solid #000;
+                   text-align:center;
+                   vertical-align:middle;
+                   padding:3pt;">
+            <p style="text-align:center;font-weight:bold">
+                Bank / Online<br/>
+                Transfer Name
+            </p>
+        </td>
+
+        <td style="border:1pt solid #000;
+                   text-align:center;
+                   vertical-align:middle;
+                   padding:3pt;">
+            <p style="text-align:center;font-weight:bold">
+                Cheque / NEFT /<br/>
+                RTGS No.
+            </p>
+        </td>
+
+    </tr>
+
+    <!-- Dynamic payment records -->
+    <apex:repeat value="{!RecwrapperList}" var="payment">
+
+        <tr style="height:20pt">
+
+            <!-- Payment Date -->
+            <td style="border:1pt solid #000;
+                       text-align:center;
+                       vertical-align:middle;
+                       padding:3pt;">
+                <p style="text-align:center;font-size:8pt">
+                    <apex:outputText value="{0,date,dd/MM/yyyy}">
+                        <apex:param value="{!payment.PyDate}"/>
+                    </apex:outputText>
+                </p>
+            </td>
+
+            <!-- Bank Name -->
+            <td style="border:1pt solid #000;
+                       text-align:center;
+                       vertical-align:middle;
+                       padding:3pt;
+                       word-wrap:break-word;">
+                <p style="text-align:center;font-size:8pt;word-wrap:break-word">
+                    <apex:outputText value="{!payment.Bank}"/>
+                </p>
+            </td>
+
+            <!-- Cheque / NEFT / RTGS Number -->
+            <td style="border:1pt solid #000;
+                       text-align:center;
+                       vertical-align:middle;
+                       padding:3pt;
+                       word-wrap:break-word;">
+                <p style="text-align:center;font-size:8pt;word-wrap:break-word">
+                    <apex:outputText value="{!payment.Cheque}"/>
+                </p>
+            </td>
+
+        </tr>
+
+    </apex:repeat>
+
+</table>
+
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:13.45pt">&nbsp;</p>
+<p style="text-align:left;margin-left:54pt;margin-right:19.6pt">
+        <span style="font-weight:bold">Total Sale Consideration – Rs</span>
+    <span style="font-weight:bold;text-decoration:underline">.</span>
+    <span style="font-weight:bold;text-decoration:underline">
+        {!ROUND(bookingRecord.Revised_Basic_Sales_Price__c, 0)}
+    </span>
+    <span style="font-weight:bold">/-</span>
+</p></div>
+
+<!-- ===== Word page section 39 ===== -->
+<div class="pg">
+<p style="text-align:left;margin-left:54pt;margin-right:23.3pt;margin-top:3.9pt;line-height:1.5">IN WITNESS WHEREOF the Parties hereto have hereunto set and subscribed their respective hands and seals the day and year first hereinabove written.</p>
+<p style="text-align:left;margin-top:6.8pt">&nbsp;</p>
+<p style="text-align:left;margin-left:54pt"><span style="font-weight:bold">SIGNED AND DELIVERED&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>)</p>
+<p style="text-align:left;margin-left:54pt;margin-top:6.75pt">By the within named Promoter&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</p>
+<p style="text-align:left;margin-left:54pt;margin-top:6.75pt"><span style="font-weight:bold">ADANI ESTATE MANAGEMENT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>)</p>
+<p style="text-align:left;margin-left:54pt;margin-top:6.75pt"><span style="font-weight:bold">PRIVATE LIMITED&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>)</p>
+<p style="text-align:left;margin-left:54pt;margin-top:6.75pt">Through its Authorized Representative –&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;margin-top:1.4pt;font-size:10pt">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:1.65pt">&nbsp;</p>
+<p style="text-align:left;margin-left:54pt"><span style="font-weight:bold">(Mr.</span><span class="blank" style="font-weight:bold;text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="font-weight:bold">)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Mr.</span><span class="blank" style="font-weight:bold;text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="font-weight:bold">)</span></p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:6.75pt">&nbsp;</p>
+<p style="text-align:left;margin-left:54pt"><span style="font-weight:bold">WITNESSES</span></p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:0.05pt">&nbsp;</p>
+<p style="text-align:left;margin-left:54pt">1.<span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:6.75pt">&nbsp;</p>
+<p style="text-align:left;margin-left:54pt">2.<span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
+</div>
+
+<!-- ===== Word page section 40 ===== -->
+<div class="pg-last">
+
+<!-- Unit Photograph Heading -->
+<p style="text-align:center;
+          margin-left:0pt;
+          margin-right:0pt;
+          margin-top:4pt">
+
+    <span style="font-weight:bold">
+        Photograph of Unit No.
+    </span>
+
+    <span style="font-weight:bold;text-decoration:underline">
+        {!unitName}
+    </span>
+
+    <span style="font-weight:bold">
+        in Project “Inspire Corporate Capital”
+    </span>
+
+</p>
+
+<!-- Promoter and Allottee Text -->
+<p style="text-align:center;
+          margin-left:19.85pt;
+          margin-right:19.6pt;
+          margin-top:7.35pt">
+
+    <span>hereby sold by </span>
+    <span style="font-weight:bold">Promoter </span>
+    <span>to </span>
+    <span style="font-weight:bold">Allottee/s</span>
+
+</p>
+
+</div>
+
+<!-- ===== Word page section 41 ===== -->
+<div class="pg" style="padding-top:24pt">
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:0.35pt">&nbsp;</p>
+<p style="text-align:left;margin-left:18pt;margin-top:0.05pt"><span style="font-weight:bold">PROMOTER</span></p>
+<p style="text-align:left;margin-left:18pt;margin-top:9.1pt"><span style="font-size:11pt;font-weight:bold">ADANI ESTATE</span></p>
+<p style="text-align:left;margin-left:18pt;margin-top:1.85pt"><span style="font-size:11pt;font-weight:bold">MANAGEMENT PVT LTD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="blank" style="font-size:11pt;font-weight:bold;text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="font-size:11pt;font-weight:bold">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="blank" style="font-size:11pt;font-weight:bold;text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:3.8pt">&nbsp;</p>
+<p style="text-align:left;margin-left:18pt"><span style="font-weight:bold;text-decoration:underline">ALLOTTEE/S</span></p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;margin-top:6.1pt;font-size:10pt">&nbsp;</p>
+
+<!-- Individual Allottees -->
+<apex:outputPanel layout="none" rendered="{!showIndividualSection}">
+    <apex:repeat value="{!allotteeApplicants}" var="allottee">
+        <p style="text-align:left;margin-left:18pt;margin-top:9.65pt;margin-bottom:20pt">
+            <span style="font-weight:bold;text-decoration:underline">
+                {!allottee.fullName}
+            </span>
+        </p>
+    </apex:repeat>
+</apex:outputPanel>
+
+<!-- Company / Partnership / LLP / HUF Allottee -->
+<apex:outputPanel layout="none"
+    rendered="{!showCompanySection || showPartnershipSection || showLLPSection || showHUFSection}">
+    <p style="text-align:left;margin-left:18pt;margin-top:9.65pt">
+        <span style="font-weight:bold;text-decoration:underline">
+            {!billToAllottee.fullName}
+        </span>
+    </p>
+</apex:outputPanel>
+
+</div>
+
+<!-- ===== Word page section 42 ===== -->
+<div class="pg" style="padding-top:22pt">
+
+<p style="text-align:center;margin-right:0.05pt;margin-top:4.4pt"><span style="font-weight:bold">Photograph of the said Tower&nbsp;&nbsp;&nbsp;&nbsp;{!bookingRecord.builderopedia__Tower_Block__r.Name}&nbsp;&nbsp;&nbsp;&nbsp;in Project “Inspire Corporate Capital”</span></p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:0.1pt">&nbsp;</p>
+<p style="text-align:left;margin-left:18pt"><span style="font-weight:bold">PROMOTER</span></p>
+<p style="text-align:left;margin-left:18pt;margin-top:9.15pt"><span style="font-size:11pt;font-weight:bold">ADANI ESTATE</span></p>
+<p style="text-align:left;margin-left:18pt;margin-top:1.65pt"><span style="font-size:11pt;font-weight:bold">MANAGEMENT PVT LTD&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="blank" style="font-size:11pt;font-weight:bold;text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="font-size:11pt;font-weight:bold">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="blank" style="font-size:11pt;font-weight:bold;text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:4pt">&nbsp;</p>
+
+<!-- Individual Allottees -->
+<apex:outputPanel layout="none" rendered="{!showIndividualSection}">
+    <apex:repeat value="{!allotteeApplicants}" var="allottee">
+        <p style="text-align:left;margin-left:18pt;margin-top:9.65pt;margin-bottom:20pt">
+            <span style="font-weight:bold;text-decoration:underline">
+                {!allottee.fullName}
+            </span>
+        </p>
+    </apex:repeat>
+</apex:outputPanel>
+
+<!-- Company / Partnership / LLP / HUF Allottee -->
+<apex:outputPanel layout="none"
+    rendered="{!showCompanySection || showPartnershipSection || showLLPSection || showHUFSection}">
+    <p style="text-align:left;margin-left:18pt;margin-top:9.65pt">
+        <span style="font-weight:bold;text-decoration:underline">
+            {!billToAllottee.fullName}
+        </span>
+    </p>
+</apex:outputPanel>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;margin-top:6.1pt;font-size:10pt">&nbsp;</p>
+</div>
+
+<!-- ===== Word page section 43 ===== -->
+<div class="pg">
+<p style="text-align:center;margin-left:0.5pt;margin-right:21.95pt;margin-top:3.9pt"><span style="font-weight:bold">RECEIPT</span></p>
+<p style="text-align:left;margin-top:7.5pt">&nbsp;</p>
+<p style="text-align:left;margin-left:23.25pt">
+RECEIVED the day and year first hereinabove written of and from within named Allottee(s) a sum of Rs.
+<span class="blank" style="text-decoration:underline">
+    {!ROUND(bookingRecord.Revised_Basic_Sales_Price__c, 0)}
+</span>/- (Rupees
+<span class="blank" style="text-decoration:underline">
+    {!TotalBasicSalesPriceINWords}
+</span> Only)
+</p>
+<p style="text-align:left;margin-left:23.25pt;margin-right:23.3pt;margin-top:5.05pt;line-height:1.367">as per details given / set out in the Schedule annexed hereto being the Consideration to be paid by the Allottee(s).</p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;margin-top:4.05pt"><span class="tbx">Rs.<span class="blank" style="text-decoration:underline">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>/-</span></p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left">&nbsp;</p>
+<p style="text-align:left;margin-top:3.15pt">&nbsp;</p>
+<p style="text-align:left;margin-left:280.6pt">WE SAY RECEIVED</p>
+<p style="text-align:left;margin-top:12.5pt">&nbsp;</p>
+<p style="text-align:left;margin-left:280.6pt;margin-top:0.05pt"><span style="font-weight:bold">For Adani Estate Management Private Limited</span></p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;margin-top:7.05pt;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;margin-left:280.6pt;margin-top:11.25pt">Authorised Signatories</p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;margin-top:6.8pt;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;margin-left:280.6pt;margin-top:11.25pt">Authorised Signatories</p>
+</div>
+
+<!-- ===== Word page section 44 ===== -->
+<div class="pg">
+<p style="text-align:center;margin-left:19.6pt;margin-right:19.6pt;margin-top:3.9pt"><span style="font-weight:bold;text-decoration:underline">ANNEXURE A</span></p>
+<p style="text-align:center;margin-left:19.65pt;margin-right:19.6pt;margin-top:6.75pt">[Development Permission]</p>
+</div>
+
+<!-- ===== Word page section 46 ===== -->
+<div class="pg" style="padding-top:20pt">
+<p style="text-align:center;margin-left:19.85pt;margin-right:19.6pt;margin-top:4.15pt"><span style="font-weight:bold;text-decoration:underline">ANNEXURE B</span></p>
+<p style="text-align:center;margin-left:19.7pt;margin-right:19.6pt;margin-top:6.8pt">[RERA Certificate]</p>
+</div>
+
+<!-- ===== Word page section 47 ===== -->
+<div class="pg">
+<p style="text-align:center;margin-left:19.95pt;margin-right:19.6pt;margin-top:3.9pt"><span style="font-weight:bold;text-decoration:underline">ANNEXURE C</span></p>
+<p style="text-align:center;margin-left:19.8pt;margin-right:19.6pt;margin-top:9pt">Plan showing said Unit in red colour boundary</p>
+</div>
+
+<!-- ===== Word page section 48 ===== -->
+<div class="pg" style="padding-top:20pt">
+<p style="text-align:center;margin-left:19.6pt;margin-right:19.6pt;margin-top:4.15pt"><span style="font-weight:bold;text-decoration:underline">ANNEXURE D</span></p>
+<p style="text-align:center;margin-left:19.85pt;margin-right:19.6pt;margin-top:6.8pt">Fittings and Fixtures &amp; Specifications</p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;margin-top:4.6pt;font-size:10pt">&nbsp;</p>
+<table class="dt" style="width:539.8pt;table-layout:fixed;margin-left:18.5pt"><colgroup><col style="width:69.3pt"/><col style="width:50.3pt"/><col style="width:112.05pt"/><col style="width:56.55pt"/><col style="width:79.55pt"/><col style="width:91pt"/><col style="width:81.05pt"/></colgroup><tr style="height:30pt"><td colspan="7" style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.4pt;margin-top:1.55pt"><span style="font-weight:bold">BOUTIQUE OFFICES</span></p></td></tr><tr style="height:30pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.9pt;margin-top:3.7pt"><span style="font-size:9pt;font-weight:bold">AREAS</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-left:12.2pt;margin-top:3.7pt"><span style="font-size:9pt;font-weight:bold">FLOOR</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-top:3.7pt"><span style="font-size:9pt;font-weight:bold">WALLS</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.1pt;margin-right:0.05pt;margin-top:3.7pt"><span style="font-size:9pt;font-weight:bold">CEILING</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-left:25.9pt;margin-top:3.7pt"><span style="font-size:9pt;font-weight:bold">DOORS</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.2pt;margin-right:0.2pt;margin-top:3.7pt"><span style="font-size:9pt;font-weight:bold">WINDOWS/GLAZING</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-left:25.15pt;margin-top:3.7pt"><span style="font-size:9pt;font-weight:bold">OTHERS</span></p></td></tr><tr style="height:60.5pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-top:8.8pt;font-size:9pt">&nbsp;</p><p style="text-align:center;margin-left:0.9pt;margin-right:0.15pt"><span style="font-size:9pt;font-weight:bold">OFFICE SPACE</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-top:2.55pt;font-size:9pt">&nbsp;</p><p style="text-align:left;margin-left:15.45pt;text-indent:-8.25pt;line-height:1.137"><span style="font-size:9pt">VITRIFIED TILES</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-top:6.15pt;line-height:1.15"><span style="font-size:9pt">ONE COAT PLASTER WITH PUTTY FINISH/GYPSUM PLASTER</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-top:8.8pt;font-size:9pt">&nbsp;</p><p style="text-align:center;margin-left:0.1pt"><span style="font-size:9pt">UNFINISHED</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:4.5pt;margin-right:4.5pt;line-height:1.15"><span style="font-size:9pt">DESIGNER WOODEN DOOR WITH LAMINATE FINISH</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-top:2.55pt;font-size:9pt">&nbsp;</p><p style="text-align:left;margin-left:29.6pt;text-indent:-12.75pt;line-height:1.137"><span style="font-size:9pt">AS PER FAÇADE SCHEME</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;font-size:9pt">&nbsp;</p></td></tr><tr style="height:85.75pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;font-size:9pt">&nbsp;</p><p style="text-align:left;font-size:9pt">&nbsp;</p><p style="text-align:left;margin-top:1.05pt;font-size:9pt">&nbsp;</p><p style="text-align:center;margin-left:0.9pt;margin-right:0.05pt"><span style="font-size:9pt;font-weight:bold">TOILET</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;font-size:9pt">&nbsp;</p><p style="text-align:left;margin-top:4.9pt;font-size:9pt">&nbsp;</p><p style="text-align:left;margin-left:15.45pt;text-indent:-8.25pt;line-height:1.158"><span style="font-size:9pt">VITRIFIED TILES</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;font-size:9pt">&nbsp;</p><p style="text-align:left;margin-top:4.9pt;font-size:9pt">&nbsp;</p><p style="text-align:left;margin-left:20.2pt;margin-right:8.6pt;text-indent:-11.5pt;line-height:1.158"><span style="font-size:9pt">VITRIFIED/CERAMIC TILES UPTO LINTEL LEVEL</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;font-size:9pt">&nbsp;</p><p style="text-align:left;font-size:9pt">&nbsp;</p><p style="text-align:left;margin-top:1.05pt;font-size:9pt">&nbsp;</p><p style="text-align:center;margin-left:0.1pt"><span style="font-size:9pt">UNFINISHED</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-top:8.8pt;font-size:9pt">&nbsp;</p><p style="text-align:center;margin-left:8.9pt;margin-right:8.9pt;text-indent:0.25pt;line-height:1.15"><span style="font-size:9pt">FLUSH DOOR WITH LAMINATE ON BOTH SIDES</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;font-size:9pt">&nbsp;</p><p style="text-align:left;font-size:9pt">&nbsp;</p><p style="text-align:left;margin-top:1.05pt;font-size:9pt">&nbsp;</p><p style="text-align:center;margin-right:0.2pt"><span style="font-size:9pt">NA</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:4.3pt;margin-right:4.3pt;line-height:1.15"><span style="font-size:9pt">JAQUAR, KOHLER OR EQUIVALENT FITTINGS. PROVISION OF BRACKET LIGHT POINT</span></p></td></tr><tr style="height:30.75pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.9pt;margin-right:0.35pt;margin-top:4.15pt"><span style="font-size:9pt;font-weight:bold">FAÇADE</span></p></td><td colspan="6" style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-left:5.2pt;margin-top:4.15pt"><span style="font-size:9pt">ENERGY EFFICIENT DOUBLE GLASS UNIT AS PER SCHEME</span></p></td></tr><tr style="height:30.75pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.9pt;margin-right:0.2pt;margin-top:4.15pt"><span style="font-size:9pt;font-weight:bold">ELECTRICAL</span></p></td><td colspan="6" style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-left:5.2pt;margin-top:4.15pt"><span style="font-size:9pt">3 PHASE CONNECTION IN PREMISES</span></p></td></tr><tr style="height:30.75pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.9pt;margin-right:0.5pt;margin-top:4.2pt"><span style="font-size:9pt;font-weight:bold">HVAC</span></p></td><td colspan="6" style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-left:5.2pt;margin-top:4.2pt"><span style="font-size:9pt">ENERGY EFFICIENT CHILLED WATER SYSTEM (ONLY CHILLED WATER SUPPLY PROVIDED AT SINGLE POINT)</span></p></td></tr><tr style="height:48pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:10.5pt;margin-right:9.75pt;text-indent:-0.3pt;line-height:1.15"><span style="font-size:9pt;font-weight:bold">FIRE PROTECTION SYSTEM</span></p></td><td colspan="6" style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-top:2.55pt;font-size:9pt">&nbsp;</p><p style="text-align:left;margin-left:5.2pt"><span style="font-size:9pt">FIRE PROTECTION SYSTEM AS PER LOCAL NORMS</span></p></td></tr><tr style="height:30.75pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.9pt;margin-top:3.95pt"><span style="font-size:9pt;font-weight:bold">AMENITIES</span></p></td><td colspan="6" style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-left:5.2pt;margin-top:3.95pt"><span style="font-size:9pt">AUTOMATIC PASSENGER LIFT WITH ACCESS TO 2 LEVEL BASEMENT WITH ALLOTED PARKING,</span></p></td></tr></table>
+</div>
+
+<!-- ===== Word page section 49 ===== -->
+<div class="pg" style="padding-top:24pt">
+<p style="text-align:left;margin-top:9.2pt">&nbsp;</p>
+<p style="text-align:center;margin-left:19.7pt;margin-right:19.6pt"><span style="font-weight:bold;text-decoration:underline">ANNEXURE D</span></p>
+<p style="text-align:center;margin-left:19.75pt;margin-right:19.6pt;margin-top:6.75pt">Fittings and Fixtures &amp; Specifications</p>
+<p style="text-align:left;font-size:10pt">&nbsp;</p>
+<p style="text-align:left;margin-top:4.6pt;font-size:10pt">&nbsp;</p>
+<table class="dt" style="width:539.7pt;table-layout:fixed;margin-left:18.5pt"><colgroup><col style="width:69.05pt"/><col style="width:63.8pt"/><col style="width:102.05pt"/><col style="width:61.75pt"/><col style="width:68.25pt"/><col style="width:98.75pt"/><col style="width:76.05pt"/></colgroup><tr style="height:30pt"><td colspan="7" style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.3pt;margin-top:5.3pt"><span style="font-size:16pt;font-weight:bold">OFFICE WITH ENTIRE FLOOR PLATE</span></p></td></tr><tr style="height:30pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.95pt;margin-right:0.05pt;margin-top:8.95pt"><span style="font-size:10pt;font-weight:bold">AREAS</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.5pt;margin-top:8.95pt"><span style="font-size:10pt;font-weight:bold">FLOOR</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:2.45pt;margin-right:1.9pt;margin-top:8.95pt"><span style="font-size:10pt;font-weight:bold">WALLS</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.5pt;margin-right:0.5pt;margin-top:8.95pt"><span style="font-size:10pt;font-weight:bold">CEILING</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.4pt;margin-top:8.95pt"><span style="font-size:10pt;font-weight:bold">DOORS</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.55pt;margin-right:0.5pt;margin-top:8.95pt"><span style="font-size:10pt;font-weight:bold">WINDOWS/GLAZING</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-left:21.5pt;margin-top:8.95pt"><span style="font-size:10pt;font-weight:bold">OTHERS</span></p></td></tr><tr style="height:30.75pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.95pt;margin-right:0.65pt;margin-top:9.2pt"><span style="font-size:10pt">OFFICE SPACE</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.5pt;margin-right:0.05pt;margin-top:9.2pt"><span style="font-size:10pt">UNFINISHED</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:2.6pt;margin-right:1.9pt;margin-top:9.2pt"><span style="font-size:10pt">UNFINISHED</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.5pt;margin-top:9.2pt"><span style="font-size:10pt">UNFINISHED</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.5pt;margin-top:9.2pt"><span style="font-size:10pt">NA</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-left:31.95pt;text-indent:-14.25pt;margin-top:3.2pt"><span style="font-size:10pt">AS PER FAÇADE SCHEME</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;font-size:10pt">&nbsp;</p></td></tr><tr style="height:85.4pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.75pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;font-size:10pt">&nbsp;</p><p style="text-align:left;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-top:2.95pt;font-size:10pt">&nbsp;</p><p style="text-align:center;margin-left:0.95pt;margin-right:0.45pt;margin-top:0.05pt"><span style="font-size:10pt">TOILET</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.75pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-top:7.95pt;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-left:21.45pt;text-indent:-9.25pt;margin-top:0.05pt"><span style="font-size:10pt">VITRIFIED TILES</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.75pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-top:2.05pt;font-size:10pt">&nbsp;</p><p style="text-align:center;margin-left:2.4pt;margin-right:1.9pt;margin-top:0.05pt;line-height:0.988"><span style="font-size:10pt">VITRIFIED/CERAMIC TILES UPTO LINTEL LEVEL</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.75pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;font-size:10pt">&nbsp;</p><p style="text-align:left;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-top:2.95pt;font-size:10pt">&nbsp;</p><p style="text-align:center;margin-left:0.5pt;margin-top:0.05pt"><span style="font-size:10pt">UNFINISHED</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.75pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-top:0.95pt;font-size:10pt">&nbsp;</p><p style="text-align:center;margin-left:7.45pt;margin-right:6.75pt;margin-top:0.05pt"><span style="font-size:10pt">FLUSH DOOR WITH LAMINATE ON BOTH SIDES</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.75pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;font-size:10pt">&nbsp;</p><p style="text-align:left;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-top:2.95pt;font-size:10pt">&nbsp;</p><p style="text-align:center;margin-left:0.55pt;margin-top:0.05pt"><span style="font-size:10pt">NA</span></p></td><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.75pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:6.25pt;margin-right:5.85pt;text-indent:0.2pt"><span style="font-size:10pt">JAQUAR, KOHLER OR EQUIVALENT FITTINGS. PROVISION OF BRACKET LIGHT</span></p><p style="text-align:center;margin-left:0.85pt;line-height:11.15pt"><span style="font-size:10pt">POINT</span></p></td></tr><tr style="height:30.6pt"><td style="border-top:0.75pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.95pt;margin-right:0.4pt;margin-top:9.1pt"><span style="font-size:10pt">TERRACE</span></p></td><td style="border-top:0.75pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-left:18.45pt;text-indent:-8.25pt;margin-top:3.3pt;line-height:0.979"><span style="font-size:10pt">ARTIFICIAL GRASS</span></p></td><td style="border-top:0.75pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:2.6pt;margin-right:1.9pt;margin-top:9.1pt"><span style="font-size:10pt">NA</span></p></td><td style="border-top:0.75pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.5pt;margin-right:0.05pt;margin-top:9.1pt"><span style="font-size:10pt">NA</span></p></td><td style="border-top:0.75pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.5pt;margin-top:9.1pt"><span style="font-size:10pt">NA</span></p></td><td style="border-top:0.75pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.55pt;margin-top:9.1pt"><span style="font-size:10pt">NA</span></p></td><td style="border-top:0.75pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;font-size:10pt">&nbsp;</p></td></tr><tr style="height:30.75pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.95pt;margin-right:0.65pt;margin-top:9.2pt"><span style="font-size:10pt">FAÇADE</span></p></td><td colspan="6" style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-left:5.45pt;margin-top:9.2pt"><span style="font-size:10pt">ENERGY EFFICIENT DOUBLE GLASS UNIT AS PER SCHEME</span></p></td></tr><tr style="height:30.75pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.95pt;margin-right:0.6pt;margin-top:9.25pt"><span style="font-size:10pt">ELECTRICAL</span></p></td><td colspan="6" style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-top:4pt;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-left:5.45pt"><span style="font-size:10pt">3 PHASE CONNECTION IN PREMISES</span></p></td></tr><tr style="height:30.75pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.95pt;margin-right:0.45pt;margin-top:9.2pt"><span style="font-size:10pt">HVAC</span></p></td><td colspan="6" style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-left:5.45pt;margin-top:9.2pt"><span style="font-size:10pt">ENERGY EFFICIENT CHILLED WATER SYSTEM (ONLY CHILLED WATER SUPPLY PROVIDED AT SINGLE POINT)</span></p></td></tr><tr style="height:36.75pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:8pt;margin-right:7.55pt;text-indent:-0.05pt"><span style="font-size:10pt">FIRE PROTECTION</span></p><p style="text-align:center;margin-left:0.95pt;margin-top:0.05pt;line-height:11.25pt"><span style="font-size:10pt">SYSTEM</span></p></td><td colspan="6" style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-top:0.95pt;font-size:10pt">&nbsp;</p><p style="text-align:left;margin-left:5.45pt"><span style="font-size:10pt">FIRE PROTECTION SYSTEM AS PER LOCAL NORMS</span></p></td></tr><tr style="height:30.7pt"><td style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:center;margin-left:0.95pt;margin-right:0.25pt;margin-top:8.95pt"><span style="font-size:10pt">AMENITIES</span></p></td><td colspan="6" style="border-top:0.5pt solid #000;border-left:0.5pt solid #000;border-bottom:0.5pt solid #000;border-right:0.5pt solid #000"><p style="text-align:left;margin-left:5.45pt;margin-top:8.95pt"><span style="font-size:10pt">AUTOMATIC PASSENGER LIFT WITH ACCESS TO 2 LEVEL BASEMENT WITH ALLOTED PARKING,</span></p></td></tr></table>
+</div>
+
+<!-- ===== Word page section 50 ===== -->
+<div class="pg-last">
+<p style="text-align:center;margin-left:11.4pt;margin-right:19.6pt;margin-top:3.9pt"><span style="font-weight:bold;text-decoration:underline">ANNEXURE E</span></p>
+</div>
+</body>
+</html>
+</apex:page>
