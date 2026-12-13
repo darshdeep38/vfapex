@@ -1,0 +1,1226 @@
+public class ConveyanceDeedICCApex {
+    public builderopedia__Booking__c bookingRecord {get;set;}
+    public date formattedDate {get; set;}
+    public Case caseRecord { get; set; }
+    public builderopedia__Applicant__c applicant { get; set; }
+    public String ApplicantNationlity {get; set;}
+    public String applicantFullName { get; set; }
+    public Date reraregistrationdate {get; set;}
+    public String ApplicantPan {get; set;}
+    public Contact applicantContact { get; set; }
+    public String applicantEmail {get; set;}
+    public String applicantPhone {get; set;}
+    public String appplicantSalutation {get; set;}
+    public string applicantPassport {get; set;}
+    public string applicantAadhaar {get; set;}
+    public string applicantSWDof {get; set;}
+    public list<builderopedia__Applicant__c> Applicants{get;set;}
+    public List<AllotteeApplicantWrapper> allotteeApplicants { get; set; }
+    // CHANGE (Allottee scenario): Page-level flags. Exactly one of these is true
+    // after the constructor runs, so only one Allottee paragraph is rendered.
+    // They come from the Booking's Bill To Applicant checkboxes
+    // (Is_CO__c, Is_Partnership__c, Is_LLP__c, Is_HUF__c); Individual is the default.
+    public Boolean showCompanySection { get; set; }
+    public Boolean showPartnershipSection { get; set; }
+    public Boolean showLLPSection { get; set; }
+    public Boolean showHUFSection { get; set; }
+    public Boolean showIndividualSection { get; set; }
+    // CHANGE (Allottee scenario): Bill To Applicant data used by the
+    // Company / Partnership / LLP / HUF scenarios.
+    public AllotteeApplicantWrapper billToAllottee { get; set; }
+    // END CHANGE
+    public builderopedia__Booking_Line_Item__c bookingLineItem {get;set;}
+    public builderopedia__Unit__c unitRecord {get;set;}
+    public Decimal stampdutyAmt { get; set; }
+    public String stampdutyAmtInWord { get; set; }
+    public Decimal stampdutyAmtwithRounding { get; set; }
+    public String stampdutyAmtwithRoundingInWord { get; set; }
+    public boolean isDraft {get;set;}
+    public String ocnumber {get; set;}
+    public String ocdate {get; set;}
+    public List<Recwrapper> RecwrapperList {get;set;}
+    public string FloorNum {get;set;}
+    public String logourl {get; set;}
+    //public string agreementAMountInWords{get;set;}
+    public String permanentState { get; set; }
+    public String permanentCountry { get; set; }
+    public String orgAddressCountry { get; set; }
+    public String orgAddressState { get; set; }
+    public String builderOrgState { get; set; }
+    public String builderOrgCountry { get; set; }
+    public String builderOrgRegState { get; set; }
+    public String builderOrgRegCountry { get; set; }
+    public Map<Id, String> coAppStates { get; set; }
+    public Map<Id, String> coAppCountries { get; set; }
+    //public decimal Undivided{get;set;}
+    public string TotalBasicSalesPriceINWords {get;set;}
+    public Decimal unitWashArea {get; set;}
+    public Decimal areaInFeet { get; set; }
+    public string projectEast {get; set;}
+    public String projectWest { get; set; }
+    public String projectNorth { get; set; }
+    public String projectSouth { get; set; }
+    public String FloorLogo1{get;set;}
+    public String FloorLogic{get;set;} 
+    public Boolean Firstfloor{get;set;}
+    public Boolean Secfloor{get;set;}
+    public Boolean Thirdfloor{get;set;}
+    public Boolean Fourthfloor{get;set;}
+    public String terraceVersion  { get; set; }
+    public String parkingVersion { get; set; }
+    public String layoutVersion  { get; set; }
+    public string projectState {get; set;}
+    public string projectCountry {get; set;}
+    public string regStreet {get; set;}
+    public string regCity {get; set;}
+    public string regPostalCode {get; set;}
+    public string regAddressState {get; set;}
+    public string regAddressCountry {get; set;}
+    public String builderOrgName { get; set; }
+    public String builderOrgAddressStreet { get; set; }
+    public String builderOrgAddressCity { get; set; }
+    public String builderOrgAddressPostal { get; set; }
+    public String builderOrgPan { get; set; }
+    public String builderOrgTan { get; set; }
+    public String builderOrgGST { get; set; }
+    public String builderOrgCIN { get; set; }
+    public String builderOrgPhone { get; set; }
+    public decimal StampDutyCharges { get; set; }
+    public string StampRegistrationNumber {get; set;}
+    public string boardResolution {get; set;}
+    public date boardResolutionDate {get; set;}
+    public date BuildingPlanDate {get; set;}
+    public string BuildingPlanMemoNo {get; set;}
+    public List<builderopedia__Payment_Milestone__c > paymentMilestoneList { get; set; }
+    public builderopedia__Unit__c CarParkingBookingLineItems { get; set; }
+    public  List<builderopedia__Unit__c> unitData {get; set;}
+    public decimal noOfCarPark {get; set;}
+    public String carParkingNames { get; set; }
+    public Integer totalParkingUnits { get; set; }
+    public string parkingType {get; set;}
+    public String Block {get;set;}
+    public string towerName {get; set;}
+    public String plotno {get; set;}
+    public string towerLicenceNumber {get; set;}
+    public string towerLicenceDate {get; set;}
+    public string towerIdVal{get; set;}
+    public String unitName { get; set; }
+    public string unitId {get; set;}
+    public List<TowerData> towerList { get; set; }
+    public Integer totalUnits { get; set; }  
+    public Integer totalTowers { get; set; }
+    
+    public Integer applicantAge { get; set; }
+    public String applicantReligion { get; set; }
+    public Map<Id, Integer> coAppAges { get; set; }
+    
+    public class TowerData {
+        public String towerName { get; set; }
+        public Integer noOfFloors { get; set; }
+        public Integer noOfUnits { get; set; }
+    }
+    public List<CoAppWrapper> coAppWrapperList { get; set; }
+    
+    public class CoAppWrapper {
+        public String fullName { get; set; }
+        public builderopedia__Applicant__c appRecord { get; set; }
+        public Integer age { get; set; }
+        public String state { get; set; }
+        public String country { get; set; }
+    }
+
+    // Dedicated wrapper for applicant-wise Allottee section rendering.
+    // This does not replace or modify the existing CoAppWrapper logic.
+    public class AllotteeApplicantWrapper {
+        public builderopedia__Applicant__c appRecord { get; set; }
+        public String recordTypeName { get; set; }
+        public String businessType { get; set; }
+        public String fullName { get; set; }
+        public Integer age { get; set; }
+        public Integer sequenceNumber { get; set; }
+        // CHANGE (Allottee scenario): Name without salutation (used after the fixed
+        // "MR." in the Company paragraph) and a ready-made address line that skips
+        // blank parts, so the PDF never shows ", , ".
+        public String nameWithoutSalutation { get; set; }
+        public String permanentAddressText { get; set; }
+        // END CHANGE
+
+        public Boolean isCompany { get; set; }
+        public Boolean isIndividual { get; set; }
+        public Boolean isPartnership { get; set; }
+        public Boolean isLLP { get; set; }
+        public Boolean isHUF { get; set; }
+
+        public AllotteeApplicantWrapper() {
+            isCompany = false;
+            isIndividual = false;
+            isPartnership = false;
+            isLLP = false;
+            isHUF = false;
+        }
+    }
+
+    public ConveyanceDeedICCApex(){
+        try{
+            RecwrapperList = new List<Recwrapper>();
+            // CHANGE (Allottee scenario): Default all scenario flags to false.
+            showCompanySection = false;
+            showPartnershipSection = false;
+            showLLPSection = false;
+            showHUFSection = false;
+            showIndividualSection = false;
+            allotteeApplicants = new List<AllotteeApplicantWrapper>();
+            // END CHANGE
+            FloorLogo1 = '';
+            Firstfloor =  false;    
+            Secfloor =  false;
+            Thirdfloor =  false;
+            Fourthfloor =  false;
+            terraceVersion = '';
+            parkingVersion = '';
+            layoutVersion = '';
+            string caseId = ApexPages.CurrentPage().getParameters().get('id');
+            
+            isDraft = true;
+            
+            if (caseId != null) {
+                System.debug('Received ID from flow: ' + caseId);
+                
+                try {
+                    Id salesforceId = (Id)caseId;
+                    String objectType = salesforceId.getSObjectType().getDescribe().getName();
+                    
+                    System.debug('Detected object type: ' + objectType);
+                    
+                    if (objectType == 'Case') {
+                        isDraft = false;
+                    } else if (objectType == 'builderopedia__Booking__c') {
+                        isDraft = true;
+                    }
+                    
+                } catch(Exception e) {
+                    System.debug('Error detecting object type: ' + e.getMessage());
+                    
+                    if (caseId.startsWith('500')) {
+                        isDraft = false;
+                    } else if (caseId.startsWith('a0H')) {
+                        isDraft = true;
+                    } else {
+                        System.debug('Unknown prefix, defaulting to watermark');
+                    }
+                }
+            }
+            
+            
+            formattedDate = date.today();
+            
+            String bookingId;
+            
+            if (!String.isBlank(caseId)) {
+
+                // Draft generated from the Booking (SF_Generate_Sale_Deed_Draft_on_Booking) passes the Booking Id itself;
+                // the final deed (Prepare Sale Deed) passes the Case Id. Use the Booking Id directly when given one.
+                Boolean isBookingId = false;
+                try {
+                    isBookingId = ((Id) caseId).getSObjectType() == builderopedia__Booking__c.SObjectType;
+                } catch (Exception e) {
+                    isBookingId = caseId.startsWith('a0H');
+                }
+
+                if (isBookingId) {
+                    bookingId = caseId;
+                } else {
+
+                List<Case> caseList = [
+                    SELECT Id, builderopedia__Booking__c, Process_Status__c, Sale_Deed_Reviewed__c, Bank_DD_Amount_1__c, Bank_DD_Amount_2__c,
+                    Bank_DD_Date_1__c, Bank_DD_Date_2__c, Bank_DD_No_1__c, Bank_DD_No_2__c,
+                    DD_1_Bank_Name__c, DD_2_Bank_Name__c
+                    FROM Case
+                    WHERE Id = :caseId
+                    LIMIT 1
+                ];
+                
+                if (!caseList.isEmpty()) {
+                    //caseRecord = caseList[0];
+                    bookingId = caseList[0].builderopedia__Booking__c;
+                    
+                    
+                    //  Boolean reviewed = caseRecord.Sale_Deed_Reviewed__c != null ? caseRecord.Sale_Deed_Reviewed__c : false;
+                    // isDraft = !reviewed;
+                    
+                    if (String.isBlank(bookingId)) {
+                        System.debug('No Booking found on Case: ' + caseId);
+                        return;
+                    }
+                } else {
+                    System.debug('No Case record found for ID: ' + caseId);
+                    return;
+                }
+                }
+
+                // Rest of the code remains the same, using bookingId
+                List<builderopedia__Booking__c> bookingList = [
+                    SELECT Id, builderopedia__Agreement_Value__c, Revised_Basic_Sales_Price__c, ATS_Execution_Number__c,
+                    builderopedia__ATS_Executed_Date__c,Unit__r.OC_Memo_No__c,Unit__r.OC_Memo_Date__c,
+                    builderopedia__Project__r.PS_RERA_Registered_date__c,
+                    builderopedia__Agreement_Date__c, Agreement_Number__c,
+                    builderopedia__Stamp_Duty_Charge__c, PS_Deed_Registration_Number__c,
+                    builderopedia__Project__r.Name, Unit__c, Unit__r.builderopedia__Unit__r.Name,
+                    Unit__r.PS_Bearing_Block_No__c,builderopedia__Tower_Block__r.Name,
+                    builderopedia__Project__c,builderopedia__Tower_Block__r.Plot_No__c,
+                    builderopedia__Tower_Block__r.Block__c, builderopedia__Tower_Block__r.PS_License_No__c, 
+                    builderopedia__Tower_Block__r.PS_License_Date__c,
+                    builderopedia__Tower_Block__r.PS_OC_CC_Number__c,
+                    builderopedia__Tower_Block__r.PS_OC_CC_Date__c,
+                    builderopedia__Tower_Block__r.PS_Building_Plan_approval_Date__c,
+                    builderopedia__Tower_Block__r.PS_Building_Plan_approval_Memo_no__c,
+                    builderopedia__Project__r.West__c, builderopedia__Project__r.East__c,
+                    builderopedia__Project__r.South__c, builderopedia__Project__r.North__c,
+                    builderopedia__Project__r.builderopedia__Rera_Number__c,
+                    builderopedia__Project__r.Stamp_Duty_Percentage__c,
+                    builderopedia__Project__r.PS_RERA_Start_Date__c,
+                    builderopedia__Project__r.Board_Resolution__c,
+                    builderopedia__Project__r.Board_Resolution_Date__c,
+                    builderopedia__Project__r.Project_Location__c,
+                    builderopedia__Project__r.Project_Location__Street__s,
+                    builderopedia__Project__r.Project_Location__City__s,
+                    builderopedia__Project__r.Project_Location__PostalCode__s,
+                    builderopedia__Project__r.Project_Location__CountryCode__s,
+                    builderopedia__Project__r.Project_Location__StateCode__s,
+                    builderopedia__Bill_To_Applicant__r.Id,
+                    builderopedia__Bill_To_Applicant__r.Name,
+                    builderopedia__Bill_To_Applicant__r.builderopedia__Salutation__c,
+                    builderopedia__Bill_To_Applicant__r.S_W_D_of__c,
+                    builderopedia__Bill_To_Applicant__r.builderopedia__First_Name__c,
+                    builderopedia__Bill_To_Applicant__r.builderopedia__Last_Name__c,
+                    builderopedia__Bill_To_Applicant__r.Applicant_Contact__r.Name,
+                    builderopedia__Bill_To_Applicant__r.builderopedia__Permanent_Address__c,
+                    builderopedia__Bill_To_Applicant__r.builderopedia__Permanent_Address__Street__s,
+                    builderopedia__Bill_To_Applicant__r.builderopedia__Permanent_Address__City__s,
+                    builderopedia__Bill_To_Applicant__r.builderopedia__Permanent_Address__StateCode__s,
+                    builderopedia__Bill_To_Applicant__r.builderopedia__Permanent_Address__PostalCode__s,
+                    builderopedia__Bill_To_Applicant__r.builderopedia__Permanent_Address__CountryCode__s,
+                    builderopedia__Bill_To_Applicant__r.builderopedia__Mobile__c,
+                    builderopedia__Bill_To_Applicant__r.builderopedia__Email__c,
+                    builderopedia__Bill_To_Applicant__r.builderopedia__PAN__c,
+                    builderopedia__Bill_To_Applicant__r.Nationality__c,
+                    builderopedia__Bill_To_Applicant__r.RELIGION__c,
+                    builderopedia__Bill_To_Applicant__r.Middle_Name__c,
+                    builderopedia__Bill_To_Applicant__r.builderopedia__Aadhar_No__c,
+                    builderopedia__Bill_To_Applicant__r.builderopedia__Passport__c,
+                    // In the Booking query, add to the Bill_To_Applicant__r field list:
+                    builderopedia__Bill_To_Applicant__r.Date_of_Birth__c,
+                    // CHANGE (Allottee scenario): Bill To Applicant scenario checkboxes.
+                    builderopedia__Bill_To_Applicant__r.Is_CO__c,
+                    builderopedia__Bill_To_Applicant__r.Is_Partnership__c,
+                    builderopedia__Bill_To_Applicant__r.Is_LLP__c,
+                    builderopedia__Bill_To_Applicant__r.Is_HUF__c
+                    // END CHANGE
+                    FROM builderopedia__Booking__c
+                    WHERE Id = :bookingId
+                    LIMIT 1
+                ];
+                
+                if (!bookingList.isEmpty()) {
+                    bookingRecord = bookingList[0];
+
+if (!bookingList.isEmpty()) {
+    bookingRecord = bookingList[0];
+
+    // Fallback Unit Name from Booking relationship
+    if (bookingRecord.Unit__r != null &&
+        bookingRecord.Unit__r.builderopedia__Unit__r != null) {
+
+        unitName = bookingRecord.Unit__r.builderopedia__Unit__r.Name;
+    }
+
+    System.debug('Booking Unit ID: ' + bookingRecord.Unit__c);
+    System.debug('Fallback Unit Name: ' + unitName);
+
+} else {
+    System.debug('No booking record found for ID: ' + bookingId);
+    return; 
+}
+
+                } else {
+                    System.debug('No booking record found for ID: ' + bookingId);
+                    return; 
+                }          
+                
+                
+                if(bookingRecord != null)
+                {  StampDutyCharges =bookingRecord.builderopedia__Stamp_Duty_Charge__c != null ? bookingRecord.builderopedia__Stamp_Duty_Charge__c : 0;
+                 StampRegistrationNumber = bookingRecord.PS_Deed_Registration_Number__c != null ? 
+                     bookingRecord.PS_Deed_Registration_Number__c : '';
+                 ocnumber=bookingRecord.Unit__r.OC_Memo_No__c;
+                 if(bookingRecord.Unit__r.OC_Memo_Date__c != null){
+                     Date d = bookingRecord.Unit__r.OC_Memo_Date__c;
+                     DateTime dt = DateTime.newInstance(d.year(), d.month(), d.day());
+                     ocdate = dt.format('dd-MMM-yyyy');
+                 }
+                 towerIdVal = bookingRecord.builderopedia__Tower_Block__c != null ? bookingRecord.builderopedia__Tower_Block__c : '';
+                 towerName = bookingRecord.builderopedia__Tower_Block__r != null ? bookingRecord.builderopedia__Tower_Block__r.Block__c : null;
+                 plotno = bookingRecord.builderopedia__Tower_Block__r != null ? bookingRecord.builderopedia__Tower_Block__r.Plot_No__c : null;
+                 towerLicenceNumber = bookingRecord.builderopedia__Tower_Block__r != null ? bookingRecord.builderopedia__Tower_Block__r.PS_License_No__c : null;
+                 //towerLicenceDate = bookingRecord.builderopedia__Tower_Block__r != null ? String.valueOf(bookingRecord.builderopedia__Tower_Block__r.PS_License_Date__c) : null;
+                 BuildingPlanMemoNo = bookingRecord.builderopedia__Tower_Block__r.PS_Building_Plan_approval_Memo_no__c != null ?
+                     bookingRecord.builderopedia__Tower_Block__r.PS_Building_Plan_approval_Memo_no__c : '';
+                 BuildingPlanDate = bookingRecord.builderopedia__Tower_Block__r.PS_Building_Plan_approval_Date__c != null ?
+                     bookingRecord.builderopedia__Tower_Block__r.PS_Building_Plan_approval_Date__c : null;
+                }
+                if (bookingRecord.builderopedia__Bill_To_Applicant__r != null) {
+                    
+                    applicant = bookingRecord.builderopedia__Bill_To_Applicant__r;
+                    applicantContact = applicant.Applicant_Contact__r;
+                    ApplicantPan = applicant.builderopedia__PAN__c != null ? applicant.builderopedia__PAN__c : '';
+                    ApplicantNationlity = applicant.Nationality__c != null ? applicant.Nationality__c : '';
+                    applicantAge = calculateAge(applicant.Date_of_Birth__c);
+                    applicantReligion = applicant.RELIGION__c;
+                    applicantEmail = applicant.builderopedia__Email__c != null ? applicant.builderopedia__Email__c : '';
+                    applicantPhone = applicant.builderopedia__Mobile__c != null ? applicant.builderopedia__Mobile__c : null;
+                    appplicantSalutation = applicant.builderopedia__Salutation__c != null ? applicant.builderopedia__Salutation__c : '';
+                    applicantAadhaar = applicant.builderopedia__Aadhar_No__c != null ? applicant.builderopedia__Aadhar_No__c : '';
+                    applicantPassport = applicant.builderopedia__Passport__c != null ? applicant.builderopedia__Passport__c : '';
+                    applicantSWDof = applicant.S_W_D_of__c != null ? applicant.S_W_D_of__c : ''; 
+                    parsePermanentAddress();
+                }
+                if (bookingRecord.builderopedia__Project__r != null) {
+                    projectSouth =bookingRecord.builderopedia__Project__r.South__c;
+                    projectNorth =bookingRecord.builderopedia__Project__r.North__c;
+                    projectWest =bookingRecord.builderopedia__Project__r.West__c;
+                    projectEast =bookingRecord.builderopedia__Project__r.East__c;
+                    boardResolution = extractLogoUrl(bookingRecord.builderopedia__Project__r.Board_Resolution__c != null ?
+                                                     bookingRecord.builderopedia__Project__r.Board_Resolution__c : '');
+                    boardResolutionDate = bookingRecord.builderopedia__Project__r.Board_Resolution_Date__c != null ?
+                        bookingRecord.builderopedia__Project__r.Board_Resolution_Date__c :null;
+                    String addressJson = JSON.serialize(bookingRecord.builderopedia__Project__r.Project_Location__c);
+                    if (String.isNotBlank(addressJson)) {
+                        Map<String, Object> addressMap = (Map<String, Object>) JSON.deserializeUntyped(addressJson);
+                        
+                        if (addressMap.containsKey('state') && addressMap.get('state') != null) {
+                            projectState = String.valueOf(addressMap.get('state'));
+                        }
+                        
+                        if (addressMap.containsKey('country') && addressMap.get('country') != null) {
+                            projectCountry = String.valueOf(addressMap.get('country'));
+                        }
+                    }
+                }
+                if (applicant != null) {
+                    String firstName  = applicant.builderopedia__First_Name__c != null ? applicant.builderopedia__First_Name__c : '';
+                    String middleName = applicant.Middle_Name__c != null ? applicant.Middle_Name__c : ''; 
+                    String lastName   = applicant.builderopedia__Last_Name__c != null ? applicant.builderopedia__Last_Name__c : '';
+                    applicantFullName = (firstName + ' ' + middleName + ' ' + lastName).trim().replaceAll('\\s+', ' '); 
+                }
+                if (bookingRecord != null && bookingRecord.builderopedia__Agreement_Value__c != null
+                    && bookingRecord.Revised_Basic_Sales_Price__c != null) {
+                    stampdutyAmt = (Integer)Math.ceil((bookingRecord.Revised_Basic_Sales_Price__c * 4.9) / 100);
+                    stampdutyAmtInWord = builderopedia.NumberToWordConvertion.getNumberTOWordConvertion(stampdutyAmt);
+                    
+                    Integer extraAdd = Math.mod((Integer)stampdutyAmt, 100);
+                    stampdutyAmtwithRounding = stampdutyAmt + (100 - extraAdd);
+stampdutyAmtwithRoundingInWord = builderopedia.NumberToWordConvertion.getNumberTOWordConvertion(stampdutyAmtwithRounding.setScale(0, RoundingMode.HALF_UP));                    
+TotalBasicSalesPriceINWords = builderopedia.NumberToWordConvertion.getNumberTOWordConvertion(
+    bookingRecord.Revised_Basic_Sales_Price__c.setScale(0, RoundingMode.HALF_UP));                }
+                List<Case> possessionCaseList = [
+                    SELECT Id, Process_Status__c, Sale_Deed_Reviewed__c,Bank_DD_Amount_1__c, Bank_DD_Amount_2__c,
+                    Bank_DD_Date_1__c, Bank_DD_Date_2__c, Bank_DD_No_1__c, Bank_DD_No_2__c,
+                    DD_1_Bank_Name__c, DD_2_Bank_Name__c
+                    FROM Case
+                    WHERE builderopedia__Booking__c = :bookingId
+                    AND Type = 'Possession'
+                    LIMIT 1
+                ];
+                if(!possessionCaseList.isEmpty()){
+                    caseRecord = possessionCaseList[0];
+                }
+                
+                List<builderopedia__Unit__c> unitData = [Select Id, Name, Basement_Area_in_sq_mt__c,
+                                                         Basement_Area_in_sq_ft__c, Terrace_Area_in_sq_mt__c,
+                                                         Terrace_Area_in_sq_ft__c,PS_Bearing_Block_No__c
+                                                         From builderopedia__Unit__c 
+                                                         Where builderopedia__Unit_Category__c =: 'Residential'
+                                                         AND builderopedia__Tower_Block__c =: towerIdVal];
+                
+                towerList = new List<TowerData>();
+                totalUnits = 0;
+                totalTowers = 0;
+                List<builderopedia__Tower_Block__c> towers = [
+                    SELECT Id, Name FROM builderopedia__Tower_Block__c where builderopedia__Project__c =: bookingRecord.builderopedia__Project__c
+                ];
+                totalTowers = towers.size();
+                Map<Id, Integer> towerUnitsCount = new Map<Id, Integer>();
+                for (AggregateResult ar : [
+                    SELECT builderopedia__Tower_Block__c towerId, COUNT(Id) unitCount
+                    FROM builderopedia__Unit__c
+                    WHERE builderopedia__Tower_Block__c IN :towers AND builderopedia__Unit_Category__c =: 'Residential'
+                    GROUP BY builderopedia__Tower_Block__c
+                ]) {
+                    towerUnitsCount.put((Id)ar.get('towerId'), (Integer)ar.get('unitCount'));
+                }
+                
+                // Fetch related Floors (grouped by Tower)
+                Map<Id, Integer> towerFloorsCount = new Map<Id, Integer>();
+                for (AggregateResult ar : [
+                    SELECT builderopedia__Tower_Block__c towerId, COUNT(Id) floorCount
+                    FROM builderopedia__Street_Floor__c
+                    WHERE builderopedia__Tower_Block__c IN :towers
+                    GROUP BY builderopedia__Tower_Block__c
+                ]) {
+                    towerFloorsCount.put((Id)ar.get('towerId'), (Integer)ar.get('floorCount'));
+                }
+                
+                // Prepare data for table
+                for (builderopedia__Tower_Block__c tower : towers) {
+                    TowerData data = new TowerData();
+                    data.towerName = tower.Name;
+                    
+                    data.noOfFloors = towerFloorsCount.containsKey(tower.Id) ? towerFloorsCount.get(tower.Id) : 0;
+                    data.noOfUnits = towerUnitsCount.containsKey(tower.Id) ? towerUnitsCount.get(tower.Id) : 0;
+                    towerList.add(data);
+                    totalUnits += data.noOfUnits;
+                    
+                }
+                List<builderopedia__Unit__c> relatedUnits = [
+                    SELECT Id, Name, builderopedia__Unit_Sub_Category__c
+                    FROM builderopedia__Unit__c
+                    WHERE builderopedia__Unit__c = :bookingRecord.Unit__c AND 
+                    builderopedia__Unit_Category__c =: 'Parking' 
+                    
+                ];
+                if (!relatedUnits.isEmpty()) {
+                    // Comma-separated names
+                    List<String> unitNames = new List<String>();
+                    
+                    // Total parking unit count
+                    totalParkingUnits = 0;
+                    
+                    for (builderopedia__Unit__c u : relatedUnits) {
+                        unitNames.add(u.Name);
+                        totalParkingUnits++;
+                    }
+                    CarParkingBookingLineItems= relatedUnits[0];
+                    
+                    parkingType = CarParkingBookingLineItems.builderopedia__Unit_Sub_Category__c != null ?
+                        CarParkingBookingLineItems.builderopedia__Unit_Sub_Category__c : '';
+                    carParkingNames = String.join(unitNames, ', ');
+                    
+                    
+                }
+                
+                
+                
+                Set<Id> validChargeIds = new Set<Id>();
+                
+                for (builderopedia__Booking_Charge__c bc :[  SELECT Id, Name,
+                                                           builderopedia__Charge__r.Id,builderopedia__Charge__r.Charge_Display_Name__c,
+                                                           builderopedia__Charge__r.builderopedia__Charge_Category__c,
+                                                           builderopedia__Charge_Group__c
+                                                           FROM builderopedia__Booking_Charge__c
+                                                           WHERE builderopedia__Booking__c = :bookingId 
+                                                           AND (builderopedia__Charge__r.builderopedia__Charge_Category__c = 'Agreement'
+                                                                OR builderopedia__Charge__r.Charge_Display_Name__c LIKE '%Auda%'
+                                                                OR builderopedia__Charge__r.Charge_Display_Name__c LIKE '%IDC%')]){
+                                                                    if (bc.builderopedia__Charge__r != null) {
+                                                                        validChargeIds.add(bc.builderopedia__Charge__r.Id);
+                                                                    }
+                                                                }
+                
+                // STEP 1: Get Invoice Transactions (with Transaction + Milestone details)
+                List<accountingSF__Invoice_Transaction__c> invTxns = [
+                    SELECT Id, Name, accountingSF__Invoice__c,
+                    accountingSF__Invoice__r.builderopedia__Demand__c,
+                    accountingSF__Invoice__r.builderopedia__Demand__r.builderopedia__Payment_Milestone__c,
+                    accountingSF__Transaction__r.Id,
+                    accountingSF__Transaction__r.accountingSF__Transaction_Date__c,
+                    accountingSF__Transaction__r.builderopedia__From_Bank__c,
+                    accountingSF__Transaction__r.builderopedia__Reference_Number__c,
+                    accountingSF__Transaction__r.accountingSF__Transaction_Amount__c,
+                    accountingSF__Transaction__r.accountingSF__Status__c,
+                    accountingSF__Transaction__r.builderopedia__Mode_Of_Payment__c,
+                    accountingSF__Transaction__r.builderopedia__Type__c
+                    FROM accountingSF__Invoice_Transaction__c
+                    WHERE accountingSF__Transaction__r.builderopedia__Booking__c = :bookingId
+                    AND accountingSF__Transaction__r.builderopedia__Type__c = 'Payment'
+                    AND accountingSF__Transaction__r.builderopedia__Type__c != 'Reversal Entry'
+                    AND accountingSF__Transaction__r.builderopedia__Mode_Of_Payment__c != 'TDS'
+                    AND accountingSF__Transaction__r.accountingSF__Status__c NOT IN ('Bounced','Rejected')
+                    ORDER BY accountingSF__Transaction__r.accountingSF__Transaction_Date__c ASC
+                ];
+                
+                
+                // STEP 2: Get Milestones
+                List<builderopedia__Payment_Milestone__c> paymentMilestoneList = [
+                    SELECT Id, builderopedia__Booking__c, Name, builderopedia__Sequence_No__c,
+                    builderopedia__Milestone_Pecentage__c, builderopedia__Milestone_Amount__c,
+                    builderopedia__Payment_Milestone_Description__c
+                    FROM builderopedia__Payment_Milestone__c
+                    WHERE builderopedia__Booking__c = :bookingRecord.Id
+                    ORDER BY builderopedia__Sequence_No__c ASC
+                ];
+                
+                
+                // STEP 3: Extract Charge Ids
+                Set<Id> chargeIds = new Set<Id>();
+                
+                for (builderopedia__Payment_Milestone__c pm : paymentMilestoneList) {
+                    if (String.isNotBlank(pm.builderopedia__Payment_Milestone_Description__c)) {
+                        List<Object> descList = (List<Object>) JSON.deserializeUntyped(pm.builderopedia__Payment_Milestone_Description__c);
+                        for (Object obj : descList) {
+                            Map<String, Object> data = (Map<String, Object>) obj;
+                            if (data.containsKey('Id')) {
+                                chargeIds.add((Id) data.get('Id'));
+                            }
+                        }
+                    }
+                }
+                
+                
+                // STEP 4: Get Charges & Category
+                Map<Id, String> chargeIdToCategory = new Map<Id, String>();
+                
+                if (!chargeIds.isEmpty()) {
+                    for (builderopedia__Charge__c ch : [
+                        SELECT Id, builderopedia__Charge_Category__c
+                        FROM builderopedia__Charge__c
+                        WHERE Id IN :chargeIds
+                    ]) {
+                        chargeIdToCategory.put(ch.Id, ch.builderopedia__Charge_Category__c);
+                    }
+                }
+                
+                
+                // STEP 5: Filter Milestones → at least one charge not category 'Other'
+                List<builderopedia__Payment_Milestone__c> filteredList = new List<builderopedia__Payment_Milestone__c>();
+                Set<Id> validChargeIdss = new Set<Id>();
+                
+                // Collect valid charge ids first
+                for (Id cid : chargeIdToCategory.keySet()) {
+                    if (chargeIdToCategory.get(cid) != 'Other') {
+                        validChargeIdss.add(cid);
+                    }
+                }
+                
+                for (builderopedia__Payment_Milestone__c pm : paymentMilestoneList) {
+                    Boolean keep = false;
+                    
+                    if (String.isNotBlank(pm.builderopedia__Payment_Milestone_Description__c)) {
+                        List<Object> descList = (List<Object>) JSON.deserializeUntyped(pm.builderopedia__Payment_Milestone_Description__c);
+                        for (Object obj : descList) {
+                            Map<String, Object> data = (Map<String, Object>) obj;
+                            Id chargeId = (Id) data.get('Id');
+                            
+                            if (validChargeIdss.contains(chargeId)) {
+                                keep = true;
+                                break;
+                            }
+                        }
+                    }
+                    
+                    if (keep) filteredList.add(pm);
+                }
+                
+                // Replace list
+                paymentMilestoneList = filteredList;
+                
+                
+                // STEP 6: Set of filtered milestone ids
+                Set<Id> filteredMilestoneIds = new Set<Id>();
+                for (builderopedia__Payment_Milestone__c pm : paymentMilestoneList) {
+                    filteredMilestoneIds.add(pm.Id);
+                }
+                
+                
+                // STEP 7: Build Recwrapper List WITHOUT duplicate transactions
+                Set<Id> processedTransactionIds = new Set<Id>();
+                
+                for (accountingSF__Invoice_Transaction__c invTxn : invTxns) {
+                    
+                    accountingSF__Transaction__c tr = invTxn.accountingSF__Transaction__r;
+                    
+                    // Prevent duplicate transaction entry (Option 1)
+                    if (processedTransactionIds.contains(tr.Id)) {
+                        continue;
+                    }
+                    
+                    processedTransactionIds.add(tr.Id);
+                    
+                    // Check milestone
+                    Id milestoneId = null;
+                    if (invTxn.accountingSF__Invoice__r != null && 
+                        invTxn.accountingSF__Invoice__r.builderopedia__Demand__r != null) {
+                            milestoneId = invTxn.accountingSF__Invoice__r
+                                .builderopedia__Demand__r
+                                .builderopedia__Payment_Milestone__c;
+                        }
+                    
+                    if (milestoneId != null && filteredMilestoneIds.contains(milestoneId)) {
+                        
+                        Recwrapper wrap = new Recwrapper();
+                        wrap.Amt   = tr.accountingSF__Transaction_Amount__c.setScale(2);
+                        wrap.Bank  = tr.builderopedia__From_Bank__c;
+                        wrap.PyDate = tr.accountingSF__Transaction_Date__c;
+                        wrap.cheque = tr.builderopedia__Reference_Number__c;
+                        
+                        RecwrapperList.add(wrap);
+                    }
+                }
+                
+                if (caseRecord != null) {
+                    // Add DD 1 if data exists
+                    if (caseRecord.Bank_DD_No_1__c != null || 
+                        caseRecord.Bank_DD_Amount_1__c != null || 
+                        caseRecord.Bank_DD_Date_1__c != null) {
+                            
+                            Recwrapper dd1Wrapper = new Recwrapper();
+                            dd1Wrapper.Cheque = caseRecord.Bank_DD_No_1__c != null ? 
+                                caseRecord.Bank_DD_No_1__c : '';
+                            dd1Wrapper.Bank = caseRecord.DD_1_Bank_Name__c != null ? 
+                                caseRecord.DD_1_Bank_Name__c : ''; // Use DD_1_Bank_Name__c field
+                            dd1Wrapper.Amt = caseRecord.Bank_DD_Amount_1__c != null ? 
+                                caseRecord.Bank_DD_Amount_1__c : 0;
+                            dd1Wrapper.PyDate = caseRecord.Bank_DD_Date_1__c != null ? 
+                                caseRecord.Bank_DD_Date_1__c : null; // Only use Bank_DD_Date_1__c
+                            
+                            RecwrapperList.add(dd1Wrapper);
+                        }
+                    
+                    // Add DD 2 if data exists
+                    if (caseRecord.Bank_DD_No_2__c != null || 
+                        caseRecord.Bank_DD_Amount_2__c != null || 
+                        caseRecord.Bank_DD_Date_2__c != null) {
+                            
+                            Recwrapper dd2Wrapper = new Recwrapper();
+                            dd2Wrapper.Cheque = caseRecord.Bank_DD_No_2__c != null ? 
+                                caseRecord.Bank_DD_No_2__c : '';
+                            dd2Wrapper.Bank = caseRecord.DD_2_Bank_Name__c != null ? 
+                                caseRecord.DD_2_Bank_Name__c : ''; // Use DD_2_Bank_Name__c field
+                            dd2Wrapper.Amt = caseRecord.Bank_DD_Amount_2__c != null ? 
+                                caseRecord.Bank_DD_Amount_2__c : 0;
+                            dd2Wrapper.PyDate = caseRecord.Bank_DD_Date_2__c != null ? 
+                                caseRecord.Bank_DD_Date_2__c : null; // Only use Bank_DD_Date_2__c
+                            
+                            RecwrapperList.add(dd2Wrapper);
+                        }
+                }
+                
+                // =============================================================
+                // CHANGE (Allottee scenario): Replaces the earlier per-applicant
+                // Record Type / Business Type classification.
+                //
+                // Rule (decided ONLY from the Booking's Bill To Applicant):
+                //   Is_CO__c          = true -> Company paragraph
+                //   Is_Partnership__c = true -> Partnership paragraph
+                //   Is_LLP__c         = true -> LLP paragraph
+                //   Is_HUF__c         = true -> HUF paragraph
+                //   none ticked (default)    -> Individual paragraph
+                // If more than one box is ticked, the first one in the order
+                // above wins, so only one paragraph is ever rendered.
+                //
+                // Data used:
+                //   Company / Partnership / LLP / HUF -> Bill To Applicant only
+                //                                        (billToAllottee)
+                //   Individual (default)              -> ALL active applicants on
+                //                                        the Booking (allotteeApplicants)
+                // =============================================================
+                allotteeApplicants = new List<AllotteeApplicantWrapper>();
+
+                try {
+                    builderopedia__Applicant__c billToApp = bookingRecord.builderopedia__Bill_To_Applicant__r;
+
+                    if (billToApp != null) {
+                        billToAllottee = buildAllotteeWrapper(billToApp);
+                    }
+
+                    if (billToApp != null && billToApp.Is_CO__c == true) {
+                        showCompanySection = true;
+                        billToAllottee.isCompany = true;
+                    } else if (billToApp != null && billToApp.Is_Partnership__c == true) {
+                        showPartnershipSection = true;
+                        billToAllottee.isPartnership = true;
+                    } else if (billToApp != null && billToApp.Is_LLP__c == true) {
+                        showLLPSection = true;
+                        billToAllottee.isLLP = true;
+                    } else if (billToApp != null && billToApp.Is_HUF__c == true) {
+                        showHUFSection = true;
+                        billToAllottee.isHUF = true;
+                    } else {
+                        showIndividualSection = true;
+                    }
+
+                    // Default scenario: list every active applicant on the Booking
+                    // (Bill To Applicant included), numbered 1, 2, 3 ...
+                    if (showIndividualSection) {
+                        List<builderopedia__Applicant__c> allBookingApplicants = [
+                            SELECT Id,
+                                   Name,
+                                   RecordType.Name,
+                                   Business_Type_Applicant__c,
+                                   Type_of_Applicant__c,
+                                   builderopedia__Salutation__c,
+                                   builderopedia__First_Name__c,
+                                   Middle_Name__c,
+                                   builderopedia__Last_Name__c,
+                                   builderopedia__PAN__c,
+                                   Date_of_Birth__c,
+                                   Nationality__c,
+                                   RELIGION__c,
+                                   S_W_D_of__c,
+                                   builderopedia__Aadhar_No__c,
+                                   builderopedia__Passport__c,
+                                   builderopedia__Permanent_Address__c,
+                                   builderopedia__Permanent_Address__Street__s,
+                                   builderopedia__Permanent_Address__City__s,
+                                   builderopedia__Permanent_Address__StateCode__s,
+                                   builderopedia__Permanent_Address__PostalCode__s,
+                                   builderopedia__Permanent_Address__CountryCode__s
+                            FROM builderopedia__Applicant__c
+                            WHERE builderopedia__Booking__c = :bookingId
+                            AND builderopedia__Is_Active__c = TRUE
+                            ORDER BY Type_of_Applicant__c ASC
+                        ];
+
+                        Integer individualCounter = 0;
+                        for (builderopedia__Applicant__c allotteeApp : allBookingApplicants) {
+                            AllotteeApplicantWrapper allotteeWrapper = buildAllotteeWrapper(allotteeApp);
+                            allotteeWrapper.isIndividual = true;
+                            individualCounter++;
+                            allotteeWrapper.sequenceNumber = individualCounter;
+                            allotteeApplicants.add(allotteeWrapper);
+                        }
+                    }
+
+                    System.debug('Allottee scenario -> Company: ' + showCompanySection +
+                                 ' | Partnership: ' + showPartnershipSection +
+                                 ' | LLP: ' + showLLPSection +
+                                 ' | HUF: ' + showHUFSection +
+                                 ' | Individual (default): ' + showIndividualSection +
+                                 ' | Bill To Applicant: ' + (billToAllottee != null ? billToAllottee.fullName : 'none') +
+                                 ' | Individual applicants listed: ' + allotteeApplicants.size());
+                } catch (Exception e) {
+                    System.debug('ALLOTTEE SCENARIO ERROR: ' + e.getMessage() +
+                                 ' | Line: ' + e.getLineNumber());
+                    // Fall back to the default Individual paragraph with no rows
+                    // rather than showing nothing at all.
+                    showCompanySection = false;
+                    showPartnershipSection = false;
+                    showLLPSection = false;
+                    showHUFSection = false;
+                    showIndividualSection = true;
+                    allotteeApplicants = new List<AllotteeApplicantWrapper>();
+                }
+                // END CHANGE (Allottee scenario)
+
+                coAppStates = new Map<Id, String>();
+                coAppCountries = new Map<Id, String>();
+                
+                Applicants = [SELECT Id,builderopedia__Salutation__c, builderopedia__First_Name__c, Nationality__c,Date_of_Birth__c,
+                              S_W_D_of__c, builderopedia__Aadhar_No__c, builderopedia__Passport__c,Middle_Name__c,
+                              builderopedia__Last_Name__c,builderopedia__PAN__c,builderopedia__Permanent_Address__StateCode__s,
+                              builderopedia__Permanent_Address__CountryCode__s,builderopedia__Email__c,builderopedia__Phone__c,RELIGION__c,
+                              builderopedia__Permanent_Address__Street__s,
+                              builderopedia__Permanent_Address__PostalCode__s,
+                              builderopedia__Permanent_Address__City__s,Name, Residential_Status__c,
+                              builderopedia__Permanent_Address__c,Type_of_Applicant__c
+                              FROM builderopedia__Applicant__c
+                              WHERE builderopedia__Booking__c =: bookingId 
+                              AND builderopedia__Is_Bill_To_Applicant__c = FALSE
+                              AND builderopedia__Is_Active__c = TRUE
+                              ORDER BY Type_of_Applicant__c ASC
+                             ];
+                parseCoAppAddress();
+                for(builderopedia__Applicant__c app : Applicants) {
+                    System.debug('CoApp First: ' + app.builderopedia__First_Name__c);
+                    System.debug('CoApp Middle: ' + app.Middle_Name__c);
+                    System.debug('CoApp Last: ' + app.builderopedia__Last_Name__c);
+                }
+                coAppWrapperList = new List<CoAppWrapper>();
+                for (builderopedia__Applicant__c app : Applicants) {
+                    CoAppWrapper w = new CoAppWrapper();
+                    w.appRecord = app;
+                    w.age = calculateAge(app.Date_of_Birth__c);
+                    
+                    Map<String, String> parsedAddr = parseAddress(app.builderopedia__Permanent_Address__c);
+                    w.state   = parsedAddr.get('state')   != null ? parsedAddr.get('state')   : '';
+                    w.country = parsedAddr.get('country') != null ? parsedAddr.get('country') : '';
+                    
+                    List<String> parts = new List<String>();
+                    if (String.isNotBlank(app.builderopedia__Salutation__c)) parts.add(app.builderopedia__Salutation__c);
+                    if (String.isNotBlank(app.builderopedia__First_Name__c)) parts.add(app.builderopedia__First_Name__c);
+                    if (String.isNotBlank(app.Middle_Name__c)) parts.add(app.Middle_Name__c);
+                    if (String.isNotBlank(app.builderopedia__Last_Name__c)) parts.add(app.builderopedia__Last_Name__c);
+                    w.fullName = String.join(parts, ' ');
+                    
+                    coAppWrapperList.add(w);
+                }
+                List<builderopedia__Booking_Line_Item__c> bliList = [
+                    SELECT Id, builderopedia__Unit__c
+                    FROM builderopedia__Booking_Line_Item__c
+                    WHERE builderopedia__Type__c = 'Unit'
+                    AND builderopedia__Booking__c =: bookingId
+                    LIMIT 1
+                ];
+                
+                if (!bliList.isEmpty()) {
+                    bookingLineItem = bliList[0];
+                    
+                    if (bookingLineItem.builderopedia__Unit__c != null) {
+                        List<builderopedia__Unit__c> unitList = [
+                            SELECT Id, Name, East__c, North__c, South__c, West__c,Undivided_share_of_land__c,Undivided_share_of_land_sq_ft__c,Undivided_share_of_land_sq_mt__c,Terrace_Area_in_sq_mt__c,Terrace_Area_in_sq_ft__c,
+                            Balcony_Area__c, builderopedia__Unit_UOM__c,builderopedia__Carpet_Area_in_sq_ft__c,
+                            PS_Bearing_Block_No__c, builderopedia__Unit_Category__c,PS_Number_of_Car_Parking__c,
+                            Utility_Area_Carpet_Area__c,
+                            builderopedia__Carpet_Area_in_sq_mt__c,
+                            Balcony_Area_sq_ft__c,Balcony_Area_sq_mt__c,
+                            Utility_area_in_sq_mt__c, builderopedia__Tower_Block__r.Name, builderopedia__Tower_Block__r.PS_License_No__c,builderopedia__Tower_Block__r.PS_License_Date__c,
+                            builderopedia__Street_Floor__r.builderopedia__Floor_Name__c, builderopedia__Project__r.Name,  builderopedia__Street_Floor__r.Name,
+                            builderopedia__Project__r.Project_Region__c, builderopedia__Project__r.South__c,
+                            builderopedia__Project__r.North__c, builderopedia__Project__r.East__c,
+                            builderopedia__Project__r.West__c, builderopedia__Project__r.Project_Location__City__s,
+                            builderopedia__Project__r.Project_Location__Street__s,
+                            builderopedia__Project__r.PS_RERA_Registered_date__c,Carpet_Area_excluding_exclusive_area__c,
+                            builderopedia__Builder_Organization__c, builderopedia__Builder_Organization__r.Name,Utility_area_in_sq_ft__c,Total_Exclusive_Area__c,Carpet_Area_excluding_exclusive_sq_mt__c,Carpet_Area_excluding_exclusive_sq_ft__c,
+                            builderopedia__Builder_Organization__r.builderopedia__Address__Street__s,
+                            builderopedia__Builder_Organization__r.builderopedia__Address__City__s,
+                            builderopedia__Builder_Organization__r.builderopedia__Address__PostalCode__s,
+                            builderopedia__Builder_Organization__r.builderopedia__Address__StateCode__s,
+                            builderopedia__Builder_Organization__r.builderopedia__Address__CountryCode__s,
+                            builderopedia__Builder_Organization__r.builderopedia__Address__c,
+                            builderopedia__Builder_Organization__r.Registered_Address__c,
+                            builderopedia__Builder_Organization__r.Registered_Address__Street__s,
+                            builderopedia__Builder_Organization__r.Registered_Address__City__s,
+                            builderopedia__Builder_Organization__r.Registered_Address__PostalCode__s,
+                            builderopedia__Builder_Organization__r.Registered_Address__StateCode__s,
+                            builderopedia__Builder_Organization__r.Registered_Address__CountryCode__s,
+                            builderopedia__Builder_Organization__r.builderopedia__GST_Number__c,
+                            builderopedia__Builder_Organization__r.builderopedia__CIN_No__c,
+                            builderopedia__Builder_Organization__r.Customer_Care_Email__c,
+                            builderopedia__Builder_Organization__r.PS_Company_Email__c,
+                            builderopedia__Builder_Organization__r.PS_Company_Fax_No__c,
+                            builderopedia__Builder_Organization__r.PS_Company_Phone__c,
+                            builderopedia__Builder_Organization__r.builderopedia__Pan_Card__c,
+                            builderopedia__Builder_Organization__r.TAN_No__c,
+                            Carpet_Area_excluding_exclusive_sq__c,Third_Floor_Unit_Plan__c 
+                            FROM builderopedia__Unit__c
+                            WHERE Id = :bookingLineItem.builderopedia__Unit__c
+                            LIMIT 1
+                        ];
+                        String html;
+                        
+                        if (bookingLineItem != null) {
+                            if (bookingLineItem.builderopedia__Unit__c != null) { 
+                                unitId =  bookingLineItem.builderopedia__Unit__c;
+                            }
+                        }
+                        
+                        if (html != null) { Pattern p = Pattern.compile('<img[^>]+src="([^">]+)"'); Matcher m = p.matcher(html); if (m.find()) { logoUrl = m.group(1);
+                                                                                                                                               }
+                                          }
+                        
+                        
+                        if (!unitList.isEmpty()) { unitRecord = unitList[0];
+                                                  
+                                                  unitName = (unitRecord != null) ? unitRecord.Name : null;
+                                                  parseRegisteredAddress(); parseBuilderOrgAddress();block = unitRecord.builderopedia__Tower_Block__r.Name;
+                                                  builderOrgName = unitRecord.builderopedia__Builder_Organization__r.Name;
+                                                  builderOrgPan = unitRecord.builderopedia__Builder_Organization__r.builderopedia__Pan_Card__c;
+                                                  String rawPhone = unitRecord.builderopedia__Builder_Organization__r.PS_Company_Phone__c;
+                                                  
+                                                  if(rawPhone != null && rawPhone.length() == 10){
+                                                      builderOrgPhone = '0' + rawPhone.substring(0,2) + '-' + rawPhone.substring(2);
+                                                  }
+                                                  builderOrgCIN = unitRecord.builderopedia__Builder_Organization__r.builderopedia__CIN_No__c;
+                                                  regPostalCode = unitRecord.builderopedia__Builder_Organization__r.Registered_Address__PostalCode__s;
+                                                  regCity = unitRecord.builderopedia__Builder_Organization__r.Registered_Address__City__s;
+                                                  regStreet = unitRecord.builderopedia__Builder_Organization__r.Registered_Address__Street__s;
+                                                  builderOrgAddressStreet = unitRecord.builderopedia__Builder_Organization__r.builderopedia__Address__Street__s;
+                                                  builderOrgAddressCity = unitRecord.builderopedia__Builder_Organization__r.builderopedia__Address__City__s;
+                                                  builderOrgAddressPostal = unitRecord.builderopedia__Builder_Organization__r.builderopedia__Address__PostalCode__s;
+                                                  noOfCarPark = unitRecord.PS_Number_of_Car_Parking__c != null ? 
+                                                      unitRecord.PS_Number_of_Car_Parking__c : 0;
+                                                  if (String.isNotBlank(unitRecord.builderopedia__Street_Floor__r.builderopedia__Floor_Name__c) && Pattern.matches('^-?\\d+$', unitRecord.builderopedia__Street_Floor__r.builderopedia__Floor_Name__c)) {
+                                                      FloorNum = getDayOfMonthSuffix(Integer.valueOf(unitRecord.builderopedia__Street_Floor__r.builderopedia__Floor_Name__c));
+                                                  } else { FloorNum = ''; // Or some default handling
+                                                         }
+                                                  system.debug('FloorNum' + FloorNum);
+                                                  String addressJson = JSON.serialize(unitRecord.builderopedia__Builder_Organization__r.Registered_Address__c);
+                                                  if (String.isNotBlank(addressJson)) {
+                                                      Map<String, Object> addressMap = (Map<String, Object>) JSON.deserializeUntyped(addressJson);
+                                                      
+                                                      if (addressMap.containsKey('state') && addressMap.get('state') != null) {
+                                                          regAddressState = String.valueOf(addressMap.get('state'));
+                                                      }
+                                                      
+                                                      if (addressMap.containsKey('country') && addressMap.get('country') != null) {
+                                                          regAddressCountry = String.valueOf(addressMap.get('country'));
+                                                      }
+                                                  }
+                                                  
+                                                  String addressJson1 = JSON.serialize(unitRecord.builderopedia__Builder_Organization__r.builderopedia__Address__c);
+                                                  if (String.isNotBlank(addressJson1)) {
+                                                      Map<String, Object> addressMap1 = (Map<String, Object>) JSON.deserializeUntyped(addressJson1);
+                                                      
+                                                      if (addressMap1.containsKey('state') && addressMap1.get('state') != null) {
+                                                          orgAddressState = String.valueOf(addressMap1.get('state'));
+                                                      }
+                                                      
+                                                      if (addressMap1.containsKey('country') && addressMap1.get('country') != null) {
+                                                          orgAddressCountry = String.valueOf(addressMap1.get('country'));
+                                                      }
+                                                  }
+                                                  if (unitRecord != null) {
+                                                      decimal areaInFeet1 = unitRecord.Utility_Area_Carpet_Area__c;
+                                                      areaInFeet =areaInFeet1!=null?areaInFeet1:0;
+                                                      areaInFeet =areaInFeet.setscale(2);
+                                                      
+                                                      if (areaInFeet != null) {
+                                                          Decimal areaInMeter = areaInFeet * 0.092903;
+                                                          unitWashArea = areaInMeter.setScale(2); 
+                                                      }
+                                                  }
+                                                  /* Set<Id> contentDocIds = new Set<Id>();
+
+for (ContentDocumentLink link : [
+SELECT ContentDocumentId
+FROM ContentDocumentLink
+WHERE LinkedEntityId = :unitId
+]) {
+contentDocIds.add(link.ContentDocumentId);
+}
+
+if (contentDocIds.isEmpty()) {
+return;
+}
+
+List<ContentVersion> versions = [
+SELECT Id, builderopedia__Document_Type__c
+FROM ContentVersion
+WHERE ContentDocumentId IN :contentDocIds
+AND IsLatest = true
+AND builderopedia__Document_Type__c IN ('Terrace Layout', 'Parking Layout', 'Unit Layout')
+];
+
+for (ContentVersion cv : versions) {
+
+if (cv.builderopedia__Document_Type__c == 'Terrace Layout')
+terraceVersion = cv.Id;
+
+if (cv.builderopedia__Document_Type__c == 'Parking Layout')
+parkingVersion =cv.Id;
+
+if (cv.builderopedia__Document_Type__c == 'Unit Layout')
+layoutVersion = cv.Id;
+}   */                        
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  
+                                                  FloorLogic = unitName;
+                                                  system.debug('FloorLogic' + FloorLogic);
+                                                  Firstfloor = FloorLogic.endswith('1');
+                                                  Secfloor = FloorLogic.endswith('2');
+                                                  Thirdfloor = FloorLogic.endswith('3');
+                                                  Fourthfloor = FloorLogic.endswith('4');
+                                                  List<ContentDocumentLink> fileLinks = [
+                                                      SELECT ContentDocumentId, ContentDocument.Title, ContentDocument.LatestPublishedVersionId
+                                                      FROM ContentDocumentLink
+                                                      WHERE LinkedEntityId = :towerIdVal
+                                                      AND (ContentDocument.Title LIKE 'TYP FLOOR PLAN TOWER%'
+                                                      OR ContentDocument.Title LIKE 'AMBROSIA%' OR ContentDocument.Title LIKE 'Block%')
+                                                  ];
+                                                  system.debug('***********FirstfloorAttach***************'+fileLinks);
+                                                  system.debug('***********FirstfloorAttachSize***************'+fileLinks.size());
+                                                  if(fileLinks.size() > 0){
+                                                      for (ContentDocumentLink attt : fileLinks) {
+                                                          if(Firstfloor){
+                                                              if(attt.ContentDocument.Title.contains('01')){
+                                                                  FloorLogo1 = attt.ContentDocument.LatestPublishedVersionId;
+                                                              }
+                                                          }
+                                                          if(Secfloor){
+                                                              if(attt.ContentDocument.Title.contains('02')){
+                                                                  FloorLogo1 = attt.ContentDocument.LatestPublishedVersionId;
+                                                              }
+                                                          }
+                                                          if(Thirdfloor){
+                                                              if(attt.ContentDocument.Title.contains('03')){
+                                                                  FloorLogo1 = attt.ContentDocument.LatestPublishedVersionId;
+                                                              }
+                                                          }
+                                                          system.debug('Fourthfloor' + Fourthfloor);
+                                                          if(Fourthfloor){
+                                                              if(attt.ContentDocument.Title.contains('04')){
+                                                                  FloorLogo1 = attt.ContentDocument.LatestPublishedVersionId;
+                                                                  
+                                                              }
+                                                          }
+                                                          
+                                                      }
+                                                      system.debug('FloorLogo1' + FloorLogo1);
+                                                      
+                                                  }
+                                                 }
+                    }
+                }
+            }
+        }catch(exception e){
+            system.debug('error :' +e.getMessage() +'at Line Number :' +e.getlineNumber());
+        }
+        
+    }
+    
+    private Map<String, String> parseAddress(Object addressField) {
+        Map<String, String> result = new Map<String, String>();
+        result.put('state', null);
+        result.put('country', null);
+        
+        try {
+            if (addressField != null) {
+                if (addressField instanceof Address) {
+                    Address addr = (Address)addressField;
+                    result.put('state', addr.getState());
+                    result.put('country', addr.getCountry());
+                } else {
+                    // Fallback if not an Address type, try JSON
+                    String addressJson = String.valueOf(addressField);
+                    if (String.isNotBlank(addressJson)) { Map<String, Object> addressMap = (Map<String, Object>) JSON.deserializeUntyped(addressJson);
+                                                         if (addressMap.containsKey('state') && addressMap.get('state') != null) {result.put('state', String.valueOf(addressMap.get('state')));
+                                                                                                                                 }
+                                                         if (addressMap.containsKey('country') && addressMap.get('country') != null) {result.put('country', String.valueOf(addressMap.get('country')));
+                                                                                                                                     }
+                                                        }
+                }
+            }
+        } catch (Exception e) {
+            System.debug('Error parsing address: ' + e.getMessage());
+        }
+        
+        return result;
+    }
+    private void parseBuilderOrgAddress() { Map<String, String> parsed = parseAddress(unitRecord?.builderopedia__Builder_Organization__r?.builderopedia__Address__c); builderOrgState = parsed.get('state'); builderOrgCountry = parsed.get('country');
+                                          }
+    private void parsePermanentAddress() {
+        Map<String, String> parsed = parseAddress(applicant?.builderopedia__Permanent_Address__c);
+        permanentState = parsed.get('state');
+        permanentCountry = parsed.get('country');
+    }
+    
+    private void parseRegisteredAddress() { Map<String, String> parsed = parseAddress(unitRecord?.builderopedia__Builder_Organization__r?.Registered_Address__c); builderOrgRegState = parsed.get('state'); builderOrgRegCountry = parsed.get('country');
+                                          }
+    private void parseCoAppAddress() {
+        coAppAges = new Map<Id, Integer>();
+        if (Applicants != null && !Applicants.isEmpty()) {
+            for (builderopedia__Applicant__c coApp : Applicants) {
+                coAppStates.put(coApp.Id, '');
+                coAppCountries.put(coApp.Id, '');
+                coAppAges.put(coApp.Id, calculateAge(coApp.Date_of_Birth__c));
+                
+                if (coApp.builderopedia__Permanent_Address__c != null) {
+                    Map<String, String> parsed = parseAddress(coApp.builderopedia__Permanent_Address__c);
+                    String stateVal = parsed.get('state');
+                    String countryVal = parsed.get('country');
+                    if (stateVal != null) coAppStates.put(coApp.Id, stateVal);
+                    if (countryVal != null) coAppCountries.put(coApp.Id, countryVal);
+                }
+            }
+        }
+    }
+    public String extractLogoUrl(String data) {
+        if (String.isNotBlank(data)) {
+            Pattern p = Pattern.compile('<img[^>]+src="([^">]+)"');
+            Matcher m = p.matcher(data);
+            if (m.find()) {
+                return m.group(1);
+            }
+        }
+        return null;
+    }
+    
+
+    // =============================================================
+    // CHANGE (Allottee scenario): New helper. Builds one Allottee wrapper
+    // from an Applicant record (name, age, address line). Used for the
+    // Bill To Applicant and for every applicant in the default Individual list.
+    // =============================================================
+    private AllotteeApplicantWrapper buildAllotteeWrapper(builderopedia__Applicant__c app) {
+        AllotteeApplicantWrapper w = new AllotteeApplicantWrapper();
+        if (app == null) {
+            return w;
+        }
+        w.appRecord = app;
+        w.businessType = '';
+        w.recordTypeName = '';
+        w.age = calculateAge(app.Date_of_Birth__c);
+
+        List<String> nameParts = new List<String>();
+        if (String.isNotBlank(app.builderopedia__First_Name__c)) nameParts.add(app.builderopedia__First_Name__c);
+        if (String.isNotBlank(app.Middle_Name__c)) nameParts.add(app.Middle_Name__c);
+        if (String.isNotBlank(app.builderopedia__Last_Name__c)) nameParts.add(app.builderopedia__Last_Name__c);
+        w.nameWithoutSalutation = String.join(nameParts, ' ');
+
+        List<String> fullParts = new List<String>();
+        if (String.isNotBlank(app.builderopedia__Salutation__c)) fullParts.add(app.builderopedia__Salutation__c);
+        fullParts.addAll(nameParts);
+        w.fullName = String.join(fullParts, ' ');
+
+        List<String> addrParts = new List<String>();
+        if (String.isNotBlank(app.builderopedia__Permanent_Address__Street__s)) addrParts.add(app.builderopedia__Permanent_Address__Street__s);
+        if (String.isNotBlank(app.builderopedia__Permanent_Address__City__s)) addrParts.add(app.builderopedia__Permanent_Address__City__s);
+        String statePostal = '';
+        if (String.isNotBlank(app.builderopedia__Permanent_Address__StateCode__s)) statePostal = app.builderopedia__Permanent_Address__StateCode__s;
+        if (String.isNotBlank(app.builderopedia__Permanent_Address__PostalCode__s)) {
+            statePostal = (statePostal + ' ' + app.builderopedia__Permanent_Address__PostalCode__s).trim();
+        }
+        if (String.isNotBlank(statePostal)) addrParts.add(statePostal);
+        if (String.isNotBlank(app.builderopedia__Permanent_Address__CountryCode__s)) addrParts.add(app.builderopedia__Permanent_Address__CountryCode__s);
+        w.permanentAddressText = String.join(addrParts, ', ');
+
+        return w;
+    }
+    // END CHANGE
+
+    private Integer calculateAge(Date dob) {
+        if (dob == null) return null;
+        Date today = Date.today();
+        Integer age = today.year() - dob.year();
+        if (today.month() < dob.month() ||
+            (today.month() == dob.month() && today.day() < dob.day())) {
+                age--;
+            }
+        return age;
+    }
+    
+    public static String getDayOfMonthSuffix(Integer n) {
+        if (n == null) {
+            return '';
+        }
+        if (n == 0) {
+            return 'Ground';
+        }
+        if (n >= 11 && n <= 13) {
+            return 'th';
+        }
+        Integer modResult = Math.mod(n, 10); if (modResult == 1) { return 'st'; } else if (modResult == 2) { return 'nd'; } else if (modResult == 3) { return 'rd'; } else { return 'th';
+                                                                                                                                                                           }
+    }   
+    public class Recwrapper{
+        Public String Cheque    {get;set;}
+        Public String Bank      {get;set;}
+        Public decimal Amt      {get;set;}
+        Public Date PyDate      {get;set;}
+        
+        
+        public Recwrapper(){
+            cheque = '';
+            bank ='';
+            amt = 0;
+            pydate = null;
+            
+            
+            
+        }
+    }
+    
+    
+}
